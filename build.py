@@ -88,6 +88,51 @@ rep('</head>', """<style>:where(.material-symbols-outlined){display:inline-block
 rep('<div class="flex items-center gap-6 font-label-sm text-xs sm:text-sm">','<div class="flex flex-wrap items-center gap-x-6 gap-y-1 font-label-sm text-xs sm:text-sm">',1)
 rep('body { overscroll-behavior: none; }','body { overscroll-behavior: none; overflow-x: clip; }',1)
 
+
+# ===== treść: usunięcie niepotwierdzonych twierdzeń (decyzja użytkownika) + wspólna treść desktop/mobile =====
+rep('AI Tactical Assistant • UEFA Pro Standards', 'Asystent AI dla trenerów piłkarskich')
+STRIP = '''<section class="w-full bg-slate-50 py-4 border-b border-slate-200">
+<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex flex-wrap items-center gap-x-8 gap-y-2 font-label-sm text-xs sm:text-sm uppercase tracking-wider font-semibold text-slate-700">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">person</span>Trenerzy indywidualni</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">groups</span>Sztaby szkoleniowe</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">domain</span>Akademie i kluby</span>
+</div>
+</section>'''
+s, n = re.subn(r'<section class="w-full bg-slate-50 py-4 border-b border-slate-200">.*?</section>', lambda m: STRIP, s, count=1, flags=re.S); assert n==1, 'strip'
+PAIRS = [('DOKŁADNOŚĆ FAZY','MODUŁ'),('100% SPÓJNOŚĆ','TRENING'),('CZAS ANALIZY','MODUŁ'),('&lt; 3 MINUTY','RYWAL'),
+ ('KARTOTEKA PIŁKARZA','MODUŁ'),('PROFIL 360°','ZAWODNIK'),('SYMULACJE JEDENASTKI','MODUŁ'),('DYNAMIC MATRIX','KADRA'),
+ ('Baza UEFA Pro','Baza wiedzy Twojego sztabu'),('Prywatność danych klubu','Materiały w jednym miejscu'),
+ ('Prywatne repozytorium','Baza materiałów sztabu'),
+ ("Player's Code Protocol","Player's Code"),('Dedykowany Trenerom UEFA','Narzędzie dla trenerów'),
+ ('Autonomiczna inteligencja taktyczna wspierająca sztaby szkoleniowe, trenerów oraz dyrektorów sportowych w analizie meczowej, modelowaniu sesji i podejmowaniu decyzji pod presją meczową.',
+  'Asystent AI dla trenerów piłkarskich: planowanie treningów, analiza rywala, rozwój zawodników i decyzje kadrowe.'),
+ ('Dedykowany serwer i ochrona danych RODO/NDA','Wsparcie przy wdrożeniu w całej akademii'),
+ ('Pełne wdrożenie modelu gry sztabu w cenie','Wdrożenie modelu gry sztabu z naszym wsparciem'),
+ ('Dedykowany doradca taktyczny klubu','Indywidualne wsparcie przy wdrożeniu w klubie'),
+ ('Dziękujemy za kontakt! Konsultant taktyczny Second Coach odezwie się do 24 godzin.','Dziękujemy! Odezwiemy się, aby umówić konsultację.'),
+ ('Cztery proste kroki, które skracają proces decyzyjny z godzin do sekund. Pełna kontrola zawsze pozostaje po stronie trenera.','Cztery proste kroki od pytania do decyzji. Pełna kontrola zawsze pozostaje po stronie trenera.'),
+ ('RADAR PRZYGOTOWANIA MECZOWEGO','PRZYKŁADOWY RADAR MECZOWY (DANE POGLĄDOWE)'),
+ ('ROI &amp; Efektywność Sztabu','Orientacyjne wyliczenie'),
+ ('Wskaźnik ROI: ~820% zwrotu','Założona stawka: 90 zł/h'),
+ ('Cennik &amp; ROI','Plany')]
+for a,b in PAIRS:
+    rep(a, b)
+s = s.replace('kontakt@secondcoach.pl', 'kontakt@secondcoach.top')
+s = re.sub(r'>lock</span>(\s*<span[^>]*>)Szyfrowanie end-to-end', r'>schedule</span>\1Dostęp 24/7', s, count=1); assert 'Dostęp 24/7' in s
+s, n = re.subn(r"\s*const baseCost = [^\n]*\n\s*const roiVal = [^\n]*\n", "\n", s, count=1); assert n==1, 'roi js'
+rep("`Wskaźnik ROI: ~${Math.max(180, roiVal)}% zwrotu`", "`Założona stawka: ${rate} zł/h`")
+for a,b in [('Pytanie','Konkretne zapytanie trenerskie'),('Twoje materiały','Analiza bazy Twojego klubu'),('Propozycja','Gotowa propozycja na boisko'),('Decyzja trenera','Pełna autonomia i decyzja')]:
+    s, n = re.subn(r'(<h3[^>]*>\s*)%s(\s*</h3>)' % re.escape(a), lambda m, b=b: m.group(1)+b+m.group(2), s, count=1); assert n==1, a
+s, n = re.subn(r'(id="kontakt".*?<h2[^>]*>)\s*Kontakt\s*(</h2>)', lambda m: m.group(1)+'Umów konsultację'+m.group(2), s, count=1, flags=re.S); assert n==1, 'h2 kontakt'
+s, n = re.subn(r'<a [^>]*data-path="korzysci"[^>]*>Korzyści</a>\s*', '', s, count=1); assert n==1, 'nav'
+s, n = re.subn(r'<div class="flex items-center gap-2 pt-1">\s*<span[^>]*>\s*<span[^>]*></span>\s*TACTICAL SYSTEM 4\.0\s*</span>.*?</div>', '', s, count=1, flags=re.S); assert n==1, 'badges'
+s, n = re.subn(r'<div class="flex items-center gap-4">\s*<span>PITCH CODE PROTOCOL</span>.*?</div>', '', s, count=1, flags=re.S); assert n==1, 'bottom'
+rep('<!-- 3 Structured Deployment Packages / Collaboration Cards (Clean White) -->', '''<div class="flex flex-col gap-2 max-w-2xl pt-6">
+<h2 class="font-headline-lg text-2xl sm:text-3xl text-slate-900 tracking-tight font-extrabold">Wybierz plan dla swojego zespołu.</h2>
+<p class="font-body-lg text-base text-slate-600">Dopasujemy zakres do wielkości sztabu. Zapytaj o szczegóły podczas konsultacji.</p>
+</div>
+<!-- Plany -->''')
+
 # ===== poprawki z code review =====
 
 # B. kolejność nagłówków w stopce
@@ -103,7 +148,6 @@ rep('<li><a class="hover:text-primary transition-colors" href="privacy.html">Pol
 # D. atrapy: ikony social w stopce i awatar w nagłówku
 s, n1 = re.subn(r'<div class="flex items-center gap-2 pt-2">\s*(<div class="w-8 h-8 rounded-full[^>]*cursor-pointer[^>]*>.*?</div>\s*){3}</div>', '', s, count=1, flags=re.S); assert n1==1, 'social'
 s, n2 = re.subn(r'<div class="w-9 h-9 rounded-full bg-green-50 border border-green-200 flex items-center justify-center text-primary font-bold shadow-xs">\s*<span class="material-symbols-outlined text-\[20px\]">person</span>\s*</div>', '', s, count=1, flags=re.S); assert n2==1, 'avatar'
-rep(' aria-current="page"', '')
 # E. nagłówek: CTA widoczne także na mobile + spójny język CTA
 rep('class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5', 'class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2 sm:py-2.5')
 rep('<span class="material-symbols-outlined text-[18px]">chat_bubble</span>\n<span>Porozmawiaj o Second Coach</span>', '<span class="material-symbols-outlined text-[18px] hidden sm:inline-block">chat_bubble</span>\n<span>Umów konsultację</span>')

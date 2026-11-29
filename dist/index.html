@@ -23,7 +23,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=arrow_forward,assignment_ind,auto_awesome,bar_chart,calculate,calendar_month,calendar_today,chat,chat_bubble,check,check_circle,database,devices,domain,edit_calendar,folder_special,gavel,group,groups,groups_3,insights,location_on,lock,mail,military_tech,person,person_check,play_circle,send,smart_display,sports_soccer,sync,tune,verified,verified_user&amp;display=block" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=arrow_forward,assignment_ind,auto_awesome,bar_chart,calculate,calendar_month,calendar_today,chat,chat_bubble,check,check_circle,database,devices,domain,edit_calendar,folder_special,gavel,group,groups,groups_3,insights,location_on,mail,military_tech,person,person_check,play_circle,schedule,send,smart_display,sports_soccer,sync,tune,verified_user&amp;display=block" rel="stylesheet"/>
 <style>
     @layer base {
       html { scroll-behavior: smooth; } html, body { margin: 0; padding: 0; background-color: #f8f9ff; }
@@ -115,10 +115,9 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 </div>
 <nav class="hidden xl:flex items-center gap-1 bg-slate-100/90 px-3 py-1.5 rounded-full border border-slate-200">
-<a class="px-4 py-1.5 rounded-full bg-white text-primary font-bold shadow-xs text-sm" data-path="korzysci" href="#mozliwosci">Korzyści</a>
 <a class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="jak-dziala" href="#jak-dziala">Jak działa</a>
 <a class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="mozliwosci" href="#mozliwosci">Możliwości</a>
-<a class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="cennik" href="#cennik">Cennik &amp; ROI</a>
+<a class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="cennik" href="#cennik">Plany</a>
 <a class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="o-produkcie" href="#o-produkcie">O produkcie</a>
 <a data-cta="consultation" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="kontakt" href="#kontakt">Kontakt</a>
 </nav>
@@ -147,7 +146,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="max-w-2xl flex flex-col gap-5">
 <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white/90 text-primary border border-green-200 backdrop-blur-md shadow-xs">
 <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-<span class="font-label-sm text-xs uppercase tracking-wider font-semibold">AI Tactical Assistant • UEFA Pro Standards</span>
+<span class="font-label-sm text-xs uppercase tracking-wider font-semibold">Asystent AI dla trenerów piłkarskich</span>
 </div>
 <div class="flex flex-col gap-1">
 <h1 class="font-headline-xl text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 font-extrabold leading-[1.1]">
@@ -198,16 +197,10 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <!-- TRUSTED BY / COACH METRICS STRIP (Lightweight) -->
 <!-- ========================================================================= -->
 <section class="w-full bg-slate-50 py-4 border-b border-slate-200">
-<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-4 text-slate-500">
-<div class="flex items-center gap-2 font-label-sm text-xs sm:text-sm uppercase tracking-wider font-semibold text-slate-700">
-<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
-<span>Standardy Ekstraklasy • 1. Ligi • UEFA Academy</span>
-</div>
-<div class="flex flex-wrap items-center gap-x-6 gap-y-1 font-label-sm text-xs sm:text-sm">
-<span class="flex items-center gap-1.5"><strong class="text-slate-900 font-extrabold text-sm sm:text-base">14,200+</strong> Konspektów</span>
-<span class="flex items-center gap-1.5"><strong class="text-slate-900 font-extrabold text-sm sm:text-base">1,850+</strong> Raportów o rywalu</span>
-<span class="flex items-center gap-1.5"><strong class="text-slate-900 font-extrabold text-sm sm:text-base">99.4%</strong> Spójności z modelem</span>
-</div>
+<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex flex-wrap items-center gap-x-8 gap-y-2 font-label-sm text-xs sm:text-sm uppercase tracking-wider font-semibold text-slate-700">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">person</span>Trenerzy indywidualni</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">groups</span>Sztaby szkoleniowe</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">domain</span>Akademie i kluby</span>
 </div>
 </section>
 <!-- ========================================================================= -->
@@ -243,8 +236,8 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 </div>
 <div class="pt-6 flex items-center justify-between text-slate-500 font-label-sm text-xs border-t border-slate-100 mt-4">
-<span class="tracking-wide">DOKŁADNOŚĆ FAZY</span>
-<span class="font-bold text-primary">100% SPÓJNOŚĆ</span>
+<span class="tracking-wide">MODUŁ</span>
+<span class="font-bold text-primary">TRENING</span>
 </div>
 </div>
 <!-- Feature 2 -->
@@ -263,8 +256,8 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 </div>
 <div class="pt-6 flex items-center justify-between text-slate-500 font-label-sm text-xs border-t border-slate-100 mt-4">
-<span class="tracking-wide">CZAS ANALIZY</span>
-<span class="font-bold text-primary">&lt; 3 MINUTY</span>
+<span class="tracking-wide">MODUŁ</span>
+<span class="font-bold text-primary">RYWAL</span>
 </div>
 </div>
 <!-- Feature 3 -->
@@ -283,8 +276,8 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 </div>
 <div class="pt-6 flex items-center justify-between text-slate-500 font-label-sm text-xs border-t border-slate-100 mt-4">
-<span class="tracking-wide">KARTOTEKA PIŁKARZA</span>
-<span class="font-bold text-primary">PROFIL 360°</span>
+<span class="tracking-wide">MODUŁ</span>
+<span class="font-bold text-primary">ZAWODNIK</span>
 </div>
 </div>
 <!-- Feature 4 -->
@@ -303,8 +296,8 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 </div>
 <div class="pt-6 flex items-center justify-between text-slate-500 font-label-sm text-xs border-t border-slate-100 mt-4">
-<span class="tracking-wide">SYMULACJE JEDENASTKI</span>
-<span class="font-bold text-primary">DYNAMIC MATRIX</span>
+<span class="tracking-wide">MODUŁ</span>
+<span class="font-bold text-primary">KADRA</span>
 </div>
 </div>
 </div>
@@ -339,11 +332,11 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="flex items-center gap-6 pt-2">
 <div class="flex items-center gap-1.5 text-slate-800 font-label-md text-xs sm:text-sm font-medium">
 <span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
-<span>Baza UEFA Pro</span>
+<span>Baza wiedzy Twojego sztabu</span>
 </div>
 <div class="flex items-center gap-1.5 text-slate-800 font-label-md text-xs sm:text-sm font-medium">
 <span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
-<span>Prywatność danych klubu</span>
+<span>Materiały w jednym miejscu</span>
 </div>
 </div>
 </div>
@@ -351,7 +344,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="flex items-center justify-between pb-3 border-b border-slate-200">
 <span class="font-label-sm text-xs font-bold text-primary uppercase flex items-center gap-1.5">
 <span class="w-2.5 h-2.5 rounded-full bg-primary live-pulse-badge"></span>
-                    RADAR PRZYGOTOWANIA MECZOWEGO
+                    PRZYKŁADOWY RADAR MECZOWY (DANE POGLĄDOWE)
                   </span>
 <span class="font-label-sm text-xs text-slate-500 font-medium" id="current-phase-label">TRYB: BUDOWANIE ATAKU (OTWARCIE)</span>
 </div>
@@ -438,7 +431,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
               Jak działa <span class="text-primary">Second Coach?</span>
 </h2>
 <p class="font-body-lg text-base sm:text-lg text-slate-600">
-              Cztery proste kroki, które skracają proces decyzyjny z godzin do sekund. Pełna kontrola zawsze pozostaje po stronie trenera.
+              Cztery proste kroki od pytania do decyzji. Pełna kontrola zawsze pozostaje po stronie trenera.
             </p>
 </div>
 <!-- 4 Process Step Cards -->
@@ -453,7 +446,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 <div class="flex flex-col gap-1.5">
 <h3 class="font-headline-sm text-lg text-slate-900 font-bold">
-                  Pytanie
+                  Konkretne zapytanie trenerskie
                 </h3>
 <p class="font-body-md text-sm text-slate-600 leading-relaxed">
                   Zadajesz konkretne pytanie związane z Twoją pracą – od modyfikacji ćwiczenia po założenia meczowe pod pressing rywala.
@@ -473,7 +466,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 <div class="flex flex-col gap-1.5">
 <h3 class="font-headline-sm text-lg text-slate-900 font-bold">
-                  Twoje materiały
+                  Analiza bazy Twojego klubu
                 </h3>
 <p class="font-body-md text-sm text-slate-600 leading-relaxed">
                   Second Coach sięga do Twoich materiałów: treningów, założeń taktycznych, analizy rywali oraz aktualnej dostępności kadry.
@@ -493,7 +486,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 <div class="flex flex-col gap-1.5">
 <h3 class="font-headline-sm text-lg text-slate-900 font-bold">
-                  Propozycja
+                  Gotowa propozycja na boisko
                 </h3>
 <p class="font-body-md text-sm text-slate-600 leading-relaxed">
                   Otrzymujesz uporządkowaną propozycję konspektu, planu taktycznego lub raportu – gotową do natychmiastowego wykorzystania na boisku.
@@ -513,7 +506,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 <div class="flex flex-col gap-1.5">
 <h3 class="font-headline-sm text-lg text-slate-900 font-bold">
-                  Decyzja trenera
+                  Pełna autonomia i decyzja
                 </h3>
 <p class="font-body-md text-sm text-slate-600 leading-relaxed">
                   Analizujesz, weryfikujesz i wybierasz rozwiązanie, które najlepiej pasuje do Twojego zespołu. To Ty jesteś szefem sztabu.
@@ -547,11 +540,11 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="grid grid-cols-2 gap-3 pt-2">
 <div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
 <span class="material-symbols-outlined text-primary text-[20px]">database</span>
-<span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">Prywatne repozytorium</span>
+<span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">Baza materiałów sztabu</span>
 </div>
 <div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
-<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
-<span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">Szyfrowanie end-to-end</span>
+<span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+<span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">Dostęp 24/7</span>
 </div>
 <div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
 <span class="material-symbols-outlined text-primary text-[20px]">devices</span>
@@ -578,8 +571,8 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <span class="material-symbols-outlined text-[20px]">verified_user</span>
 </div>
 <div class="flex flex-col">
-<span class="font-label-md text-xs sm:text-sm text-slate-900 font-bold">Player's Code Protocol</span>
-<span class="font-label-sm text-xs text-slate-500">Dedykowany Trenerom UEFA</span>
+<span class="font-label-md text-xs sm:text-sm text-slate-900 font-bold">Player's Code</span>
+<span class="font-label-sm text-xs text-slate-500">Narzędzie dla trenerów</span>
 </div>
 </div>
 </div>
@@ -595,7 +588,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="flex flex-col gap-2 max-w-3xl">
 <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white text-primary border border-green-200 shadow-2xs">
 <span class="material-symbols-outlined text-[16px]">calculate</span>
-<span class="font-label-sm text-xs font-bold uppercase tracking-wider">ROI &amp; Efektywność Sztabu</span>
+<span class="font-label-sm text-xs font-bold uppercase tracking-wider">Orientacyjne wyliczenie</span>
 </div>
 <h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">
               Kalkulator Oszczędności <span class="text-primary">Sztabu</span>
@@ -719,7 +712,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <span class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-headline-xl" id="calc-pln-result">36 000</span>
 <span class="text-base font-bold text-primary">PLN / mc</span>
 </div>
-<span class="text-[11px] text-primary font-label-sm font-bold" id="calc-roi-metric">Wskaźnik ROI: ~820% zwrotu</span>
+<span class="text-[11px] text-primary font-label-sm font-bold" id="calc-roi-metric">Założona stawka: 90 zł/h</span>
 </div>
 </div>
 <!-- Context Pill -->
@@ -763,7 +756,11 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 </div>
 </div>
-<!-- 3 Structured Deployment Packages / Collaboration Cards (Clean White) -->
+<div class="flex flex-col gap-2 max-w-2xl pt-6">
+<h2 class="font-headline-lg text-2xl sm:text-3xl text-slate-900 tracking-tight font-extrabold">Wybierz plan dla swojego zespołu.</h2>
+<p class="font-body-lg text-base text-slate-600">Dopasujemy zakres do wielkości sztabu. Zapytaj o szczegóły podczas konsultacji.</p>
+</div>
+<!-- Plany -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
 <!-- Package 1: Trener / Asystent -->
 <div class="flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50/50 border border-slate-200 hover:border-slate-300 transition-all shadow-sm group">
@@ -845,7 +842,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </ul>
 </div>
 <div class="pt-6 flex flex-col gap-2 border-t border-slate-100 mt-4">
-<span class="font-label-sm text-xs text-primary font-semibold">Pełne wdrożenie modelu gry sztabu w cenie</span>
+<span class="font-label-sm text-xs text-primary font-semibold">Wdrożenie modelu gry sztabu z naszym wsparciem</span>
 <a data-cta="consultation" data-plan="first-team" class="w-full py-2.5 px-4 rounded-full bg-primary text-white hover:bg-green-800 hover:shadow-sm hover:scale-[1.01] transition-all text-center font-label-md text-sm font-bold" href="#kontakt">
                   Umów demo sztabowe
                 </a>
@@ -881,12 +878,12 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
                   </li>
 <li class="flex items-center gap-2">
 <span class="material-symbols-outlined text-primary text-[18px]">check</span>
-                    Dedykowany serwer i ochrona danych RODO/NDA
+                    Wsparcie przy wdrożeniu w całej akademii
                   </li>
 </ul>
 </div>
 <div class="pt-6 flex flex-col gap-2 border-t border-slate-100 mt-4">
-<span class="font-label-sm text-xs text-slate-500">Dedykowany doradca taktyczny klubu</span>
+<span class="font-label-sm text-xs text-slate-500">Indywidualne wsparcie przy wdrożeniu w klubie</span>
 <a data-cta="consultation" data-plan="academy" class="w-full py-2.5 px-4 rounded-full bg-slate-100 text-slate-800 hover:text-primary hover:bg-slate-200 transition-all text-center font-label-md text-sm font-bold" href="#kontakt">
                   Porozmawiaj o licencji klubu
                 </a>
@@ -904,9 +901,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <!-- Contact Intro -->
 <div class="lg:col-span-5 flex flex-col gap-5">
 <div class="w-12 h-1 rounded-full bg-primary shadow-xs"></div>
-<h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">
-                Kontakt
-              </h2>
+<h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">Umów konsultację</h2>
 <p class="font-body-lg text-base sm:text-lg text-slate-600 leading-relaxed">
                 Masz pytania lub chcesz porozmawiać o Second Coach? Napisz do nas – odezwiemy się, aby omówić szczegóły i przeprowadzić demonstrację w Twoim sztabie.
               </p>
@@ -973,7 +968,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <!-- Feedback Notification -->
 <div class="hidden p-3 rounded-lg bg-green-50 text-green-900 border border-green-200 font-body-sm text-sm flex items-center gap-2" id="form-feedback" role="status">
 <span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
-<span>Dziękujemy za kontakt! Konsultant taktyczny Second Coach odezwie się do 24 godzin.</span>
+<span>Dziękujemy! Odezwiemy się, aby umówić konsultację.</span>
 </div>
 </form>
 </div>
@@ -997,17 +992,9 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <span class="font-headline-sm text-lg text-slate-900 font-extrabold tracking-tight">Second Coach</span>
 </div>
 <p class="font-body-md text-sm text-slate-600 max-w-sm leading-relaxed">
-            Autonomiczna inteligencja taktyczna wspierająca sztaby szkoleniowe, trenerów oraz dyrektorów sportowych w analizie meczowej, modelowaniu sesji i podejmowaniu decyzji pod presją meczową.
+            Asystent AI dla trenerów piłkarskich: planowanie treningów, analiza rywala, rozwój zawodników i decyzje kadrowe.
           </p>
-<div class="flex items-center gap-2 pt-1">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-primary font-label-sm text-xs font-semibold border border-slate-200">
-<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-              TACTICAL SYSTEM 4.0
-            </span>
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-600 font-label-sm text-xs font-semibold border border-slate-200">
-              PRO COACH PROTOCOL
-            </span>
-</div>
+
 </div>
 <!-- Links col 1 -->
 <div class="flex flex-col gap-3">
@@ -1038,7 +1025,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="flex flex-col gap-2 font-body-sm text-sm">
 <div class="flex items-center gap-2 text-slate-800">
 <span class="material-symbols-outlined text-[16px] text-primary">mail</span>
-<span>kontakt@secondcoach.pl</span>
+<span>kontakt@secondcoach.top</span>
 </div>
 
 <div class="flex items-center gap-2 text-slate-600">
@@ -1053,11 +1040,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="flex items-center gap-2">
 <span>© 2026 Second Coach - Player's Code. Wszelkie prawa zastrzeżone.</span>
 </div>
-<div class="flex items-center gap-4">
-<span>PITCH CODE PROTOCOL</span>
-<span>•</span>
-<span>UEFA PRO COMPLIANT</span>
-</div>
+
 </div>
 </div>
 </footer>
@@ -1244,13 +1227,10 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
       const monthlyPln = Math.round(totalMonthlyHours * rate);
       const formattedPln = monthlyPln.toLocaleString('pl-PL');
 
-      const baseCost = currentStaffTier === 'academy' ? 1200 : (currentStaffTier === 'league' ? 2400 : 3800);
-      const roiVal = Math.round(((monthlyPln - baseCost) / baseCost) * 100);
-
       document.getElementById('calc-hours-result').textContent = totalMonthlyHours;
       document.getElementById('calc-season-hours').textContent = `+${totalSeasonHours} roboczogodzin w sezonie`;
       document.getElementById('calc-pln-result').textContent = formattedPln;
-      document.getElementById('calc-roi-metric').textContent = `Wskaźnik ROI: ~${Math.max(180, roiVal)}% zwrotu`;
+      document.getElementById('calc-roi-metric').textContent = `Założona stawka: ${rate} zł/h`;
       document.getElementById('calc-days-result').textContent = `+${daysSavedInSeason} pełnych dni roboczych dla sztabu`;
 
       const tierEff = TIER_PITCH_EFFICIENCY[currentStaffTier] || { admin: 15, pitch: 85 };
