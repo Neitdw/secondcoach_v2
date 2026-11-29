@@ -1,6 +1,11 @@
 import re, io
 s = open('src/desktop.html', encoding='utf8').read()
 
+def rep(old, new, count=1):
+    global s
+    assert old in s, 'brak wzorca: ' + old[:60]
+    s = s.replace(old, new, count)
+
 def sub1(pat, rep, flags=re.S, count=1):
     global s
     n = len(re.findall(pat, s, flags))
@@ -47,43 +52,88 @@ sub1(r'(<button class="w-full py-3\.5)', '''<label class="flex items-start gap-2
 </label>
 <p id="form-error" class="hidden p-3 rounded-lg bg-red-50 text-red-800 border border-red-200 text-sm" role="alert"></p>
 \\1''')
-s = s.replace('id="form-feedback"', 'id="form-feedback" role="status"')
+rep('id="form-feedback"', 'id="form-feedback" role="status"')
 
 # 5. fake contact data -> config-driven
 s = re.sub(r'<div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">\s*<span class="material-symbols-outlined text-primary text-\[22px\]">call</span>.*?</div>\s*</div>', '', s, count=1, flags=re.S)
-s = s.replace('Warszawa / Football Lab • Dostępność online', 'Spotkanie online, w dogodnym dla Ciebie terminie')
-s = s.replace('kontakt@secondcoach.pl', 'kontakt@secondcoach.top')
+rep('Warszawa / Football Lab • Dostępność online', 'Spotkanie online, w dogodnym dla Ciebie terminie')
+rep('kontakt@secondcoach.pl', 'kontakt@secondcoach.top')
 s = re.sub(r'<div class="flex items-center gap-2 text-slate-800">\s*<span class="material-symbols-outlined text-\[16px\] text-primary">call</span>\s*<span>[^<]*</span>\s*</div>', '', s, count=1)
-s = s.replace('Warszawa / Football Lab', 'Konsultacje online')
-s = s.replace('© 2025', '© 2026')
-s = s.replace('<li class="hover:text-primary transition-colors cursor-pointer">Polityka prywatności</li>', '<li><a class="hover:text-primary transition-colors" href="privacy.html">Polityka prywatności</a></li>')
-s = s.replace('Wybierz fazę gry do symulacji:', 'Wybierz fazę gry do symulacji:')
+rep('Warszawa / Football Lab', 'Konsultacje online')
+rep('© 2025', '© 2026')
+rep('<li class="hover:text-primary transition-colors cursor-pointer">Polityka prywatności</li>', '<li><a class="hover:text-primary transition-colors" href="privacy.html">Polityka prywatności</a></li>')
 
 # 6. CTA tracking attributes: all in-page links to #kontakt and pricing buttons
 s = re.sub(r'<a ([^>]*href="#kontakt"[^>]*)>', r'<a data-cta="consultation" \1>', s)
-s = s.replace('lang="pl"><head>', 'lang="pl"><head>', 1)
 
 # 7. cookie banner + tracking, before </body>
 extra = open('tracking.html', encoding='utf8').read()
-s = s.replace('</body>', extra + '\n</body>')
-s = s.replace('html, body { margin: 0;', 'html { scroll-behavior: smooth; } html, body { margin: 0;')
+rep('</body>', extra + '\n</body>')
+rep('html, body { margin: 0;', 'html { scroll-behavior: smooth; } html, body { margin: 0;')
 
 # 8. hero: mobile = text then image block; desktop = full-bleed
-s = s.replace('<section class="relative w-full overflow-hidden min-h-[640px] lg:min-h-[720px] flex items-center bg-gradient-to-b',
+rep('<section class="relative w-full overflow-hidden min-h-[640px] lg:min-h-[720px] flex items-center bg-gradient-to-b',
               '<section class="relative w-full overflow-hidden lg:min-h-[720px] flex flex-col lg:flex-row lg:items-center bg-gradient-to-b',1)
-s = s.replace('<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">',
+rep('<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">',
               '<div class="order-2 relative h-72 sm:h-96 lg:h-auto lg:absolute lg:inset-0 z-0 overflow-hidden pointer-events-none">',1)
-s = s.replace('class="w-full h-full object-cover object-center scale-100 opacity-95"', 'class="w-full h-full object-cover object-[75%_25%] lg:object-center opacity-95"',1)
-s = s.replace('bg-gradient-to-r from-white via-white/80 to-transparent lg:w-3/5', 'hidden lg:block bg-gradient-to-r from-white via-white/80 to-transparent lg:w-3/5',1)
-s = s.replace('<div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 py-12 md:py-16">',
+rep('class="w-full h-full object-cover object-center scale-100 opacity-95"', 'class="w-full h-full object-cover object-[75%_25%] lg:object-center opacity-95"',1)
+rep('bg-gradient-to-r from-white via-white/80 to-transparent lg:w-3/5', 'hidden lg:block bg-gradient-to-r from-white via-white/80 to-transparent lg:w-3/5',1)
+rep('<div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 py-12 md:py-16">',
               '<div class="order-1 relative z-10 w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 py-10 md:py-16">',1)
 # 9. icon font: no ligature-text flash / overflow before it loads
-s = s.replace('</head>', """<style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;overflow:hidden;visibility:hidden;white-space:nowrap}.icons-ready .material-symbols-outlined{visibility:visible}</style>
+rep('</head>', """<style>:where(.material-symbols-outlined){display:inline-block;width:1em;height:1em;overflow:hidden;visibility:hidden;white-space:nowrap}.icons-ready :where(.material-symbols-outlined){visibility:visible}</style>
 <script>(function(){var d=document.documentElement;function ok(){d.classList.add('icons-ready')}try{document.fonts.load('24px "Material Symbols Outlined"').then(function(){ok()},function(){})}catch(e){}})();</script>
 </head>""",1)
 
-s = s.replace('<div class="flex items-center gap-6 font-label-sm text-xs sm:text-sm">','<div class="flex flex-wrap items-center gap-x-6 gap-y-1 font-label-sm text-xs sm:text-sm">',1)
-s = s.replace('body { overscroll-behavior: none; }','body { overscroll-behavior: none; overflow-x: clip; }',1)
+rep('<div class="flex items-center gap-6 font-label-sm text-xs sm:text-sm">','<div class="flex flex-wrap items-center gap-x-6 gap-y-1 font-label-sm text-xs sm:text-sm">',1)
+rep('body { overscroll-behavior: none; }','body { overscroll-behavior: none; overflow-x: clip; }',1)
+
+# ===== poprawki z code review =====
+
+# B. kolejność nagłówków w stopce
+s = s.replace('<h4 class="font-label-lg', '<h3 class="font-label-lg').replace('</h4>', '</h3>')
+# C. stopka: atrapy linków -> prawdziwe kotwice, usunięcie nieistniejących podstron
+nav = {'Korzyści trenerskie':'#mozliwosci','Jak działa algorytm':'#jak-dziala','Możliwości i moduły':'#mozliwosci','Cennik licencji':'#cennik'}
+for label, href in nav.items():
+    rep('<li class="hover:text-primary transition-colors cursor-pointer">%s</li>' % label, '<li><a class="hover:text-primary transition-colors" href="%s">%s</a></li>' % (href, label))
+for label in ['Baza wiedzy &amp; Konspekty','Regulamin platformy','Standardy bezpieczeństwa danych','Zarządzanie licencjami klubu','Wdrożenia akademii']:
+    rep('<li class="hover:text-primary transition-colors cursor-pointer">%s</li>' % label, '')
+rep('<li><a class="hover:text-primary transition-colors" href="privacy.html">Polityka prywatności</a></li>',
+    '<li><a class="hover:text-primary transition-colors" href="privacy.html">Polityka prywatności</a></li>\n<li><button type="button" id="cookie-settings" class="hover:text-primary transition-colors underline-offset-2 hover:underline">Ustawienia cookies</button></li>')
+# D. atrapy: ikony social w stopce i awatar w nagłówku
+s, n1 = re.subn(r'<div class="flex items-center gap-2 pt-2">\s*(<div class="w-8 h-8 rounded-full[^>]*cursor-pointer[^>]*>.*?</div>\s*){3}</div>', '', s, count=1, flags=re.S); assert n1==1, 'social'
+s, n2 = re.subn(r'<div class="w-9 h-9 rounded-full bg-green-50 border border-green-200 flex items-center justify-center text-primary font-bold shadow-xs">\s*<span class="material-symbols-outlined text-\[20px\]">person</span>\s*</div>', '', s, count=1, flags=re.S); assert n2==1, 'avatar'
+rep(' aria-current="page"', '')
+# E. nagłówek: CTA widoczne także na mobile + spójny język CTA
+rep('class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5', 'class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2 sm:py-2.5')
+rep('<span class="material-symbols-outlined text-[18px]">chat_bubble</span>\n<span>Porozmawiaj o Second Coach</span>', '<span class="material-symbols-outlined text-[18px] hidden sm:inline-block">chat_bubble</span>\n<span>Umów konsultację</span>')
+rep('<span>Zobacz, jak działa Second Coach</span>', '<span>Umów konsultację</span>')
+rep('<span>Porozmawiaj o Second Coach</span>', '<span>Umów konsultację</span>')
+rep('Wybierz pakiet trenera', 'Zapytaj o pakiet dla trenera')
+s = re.sub(r'(<a data-cta="consultation" )([^>]*>\s*Zapytaj o pakiet dla trenera)', r'\1data-plan="individual" \2', s, count=1)
+s = re.sub(r'(<a data-cta="consultation" )([^>]*>\s*Umów demo sztabowe)', r'\1data-plan="first-team" \2', s, count=1)
+s = re.sub(r'(<a data-cta="consultation" )([^>]*>\s*Porozmawiaj o licencji klubu)', r'\1data-plan="academy" \2', s, count=1)
+assert s.count('data-plan=')==3
+# F. zastrzeżenie przy kalkulatorze
+rep('<!-- CTA Directing to Contact Form -->', '<p class="text-[11px] leading-snug text-slate-600">Wyliczenie orientacyjne, oparte na założonych stawkach godzinowych i średnim czasie pracy sztabu. Nie stanowi oferty ani gwarancji wyniku.</p>\n<!-- CTA Directing to Contact Form -->')
+# G. kontrast ikon
+rep('text-slate-400 text-[22px] group-hover:text-primary', 'text-slate-600 text-[22px] group-hover:text-primary', 99)
+rep('text-[16px] text-slate-400">location_on', 'text-[16px] text-slate-600">location_on')
+# H. focus + theme-color + JSON-LD
+rep('</head>', """<meta name="theme-color" content="#15803d"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Player's Code","url":"https://secondcoach.top/","brand":{"@type":"Brand","name":"Second Coach"}}</script>
+<style>:focus-visible{outline:2px solid #15803d;outline-offset:2px}</style>
+</head>""")
+# autocomplete w formularzu
+rep('id="coach-name" name="name"', 'id="coach-name" name="name" autocomplete="name"')
+rep('id="coach-email" name="email"', 'id="coach-email" name="email" autocomplete="email"')
+# L. podzbiór ikon Material Symbols (mniejszy transfer)
+icons = sorted(set(re.findall(r'material-symbols-outlined[^>]*>([a-z_0-9]+)<', s)))
+rep('family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap', 'family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=%s&amp;display=block' % ','.join(icons))
+
+rep('tracking-tight font-extrabold">SC</span>', 'tracking-tight font-extrabold hidden sm:inline">SC</span>')
+rep('<span class="font-headline-sm text-lg text-primary tracking-tight font-extrabold">Second Coach</span>', '<span class="font-headline-sm text-lg text-primary tracking-tight font-extrabold whitespace-nowrap">Second Coach</span>')
+rep('px-3.5 sm:px-5 py-2 sm:py-2.5', 'px-3.5 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap')
 
 import os, shutil
 os.makedirs('dist', exist_ok=True)

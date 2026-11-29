@@ -39,7 +39,17 @@
   var qs = new URLSearchParams(location.search), form = document.getElementById('second-coach-lead-form');
   ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ var el=form.querySelector('[name='+k+']'); if(el) el.value = qs.get(k)||''; });
   form.querySelector('[name=page_url]').value = location.href;
+  function restoreHidden(){ ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ var el=form.querySelector('[name='+k+']'); if(el) el.value = qs.get(k)||''; }); form.querySelector('[name=page_url]').value = location.href; }
 
+  // --- Ustawienia cookies (zmiana zgody)
+  var cs = document.getElementById('cookie-settings');
+  if(cs) cs.addEventListener('click', function(){ banner.classList.remove('hidden'); });
+  // --- Wybór pakietu -> wstępne ustawienie roli w formularzu
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-plan]'); if(!a) return;
+    var sel = form.querySelector('[name=role]'); if(sel) sel.value = a.getAttribute('data-plan');
+    track('plan_select',{plan:a.getAttribute('data-plan')});
+  });
   // --- Kliknięcia CTA
   document.addEventListener('click', function(e){
     var a = e.target.closest('a[data-cta]'); if(!a) return;
@@ -74,7 +84,7 @@
     if(!form.checkValidity()){ form.reportValidity(); return; }
     var data = {}; new FormData(form).forEach(function(v,k){ if(k!=='website') data[k]=v; });
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
-    function success(){ ok.classList.remove('hidden'); form.reset(); btn.disabled=false; track('generate_lead',{role:data.role, value:1, currency:'PLN'}); if(window.gtag && gaOk){ } }
+    function success(){ ok.classList.remove('hidden'); form.reset(); restoreHidden(); btn.disabled=false; track('generate_lead',{role:data.role, value:1, currency:'PLN'}); }
     function fail(msg){ err.textContent = msg; err.classList.remove('hidden'); btn.disabled=false; track('form_error'); }
     if(cfg.FORM_ENDPOINT){
       fetch(cfg.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
@@ -82,8 +92,9 @@
         .catch(function(){ fail('Brak połączenia. Spróbuj ponownie lub napisz na '+cfg.CONTACT_EMAIL+'.'); });
     } else {
       var body = 'Imię i nazwisko: '+data.name+'\nE-mail: '+data.email+'\nRola: '+data.role+'\n\n'+data.message;
+      // Brak endpointu: otwieramy pocztę, ale NIE liczymy konwersji (nie wiemy, czy wiadomość została wysłana).
       location.href = 'mailto:'+cfg.CONTACT_EMAIL+'?subject='+encodeURIComponent('Konsultacja Second Coach')+'&body='+encodeURIComponent(body);
-      success();
+      btn.disabled=false; track('form_mailto_fallback',{role:data.role});
     }
   });
 })();
