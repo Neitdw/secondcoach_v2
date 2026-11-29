@@ -19,7 +19,23 @@
     gtag('js', new Date());
     gtag('config', cfg.GA_ID, {anonymize_ip:true});
   }
-  function track(name, params){ if(gaOk && loaded){ gtag('event', name, params||{}); } else if(window.console && location.hostname.match(/localhost|127\.0\.0\.1/)){ console.log('[track]', name, params); } }
+  var sbOk = !!(cfg.SUPABASE_URL && cfg.SUPABASE_KEY);
+  function sbInsert(table, row){
+    if(!sbOk) return Promise.reject(new Error('no-supabase'));
+    return fetch(cfg.SUPABASE_URL+'/rest/v1/'+table,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_KEY,'Authorization':'Bearer '+cfg.SUPABASE_KEY,'Prefer':'return=minimal'},body:JSON.stringify(row)})
+      .then(function(r){ if(!r.ok) throw new Error('sb-'+r.status); });
+  }
+  var sid = null; try{ sid = sessionStorage.getItem('sc_sid'); if(!sid){ sid = (window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2); sessionStorage.setItem('sc_sid', sid); } }catch(e){ sid = String(Date.now())+Math.random().toString(16).slice(2); }
+  var qs0 = new URLSearchParams(location.search);
+  function hasConsent(){ try{ return localStorage.getItem('sc_consent')==='granted'; }catch(e){ return false; } }
+  function track(name, params){
+    if(gaOk && loaded){ gtag('event', name, params||{}); }
+    else if(window.console && location.hostname.match(/localhost|127\.0\.0\.1/)){ console.log('[track]', name, params); }
+    // Własne zdarzenia (Supabase) tylko po zgodzie na cookies analityczne; lead zapisuje się osobno.
+    if(sbOk && hasConsent() && name!=='form_mailto_fallback'){
+      sbInsert('events',{session_id:sid,event_name:name,params:params||{},page_path:location.pathname,utm_source:(qs0.get('utm_source')||'').slice(0,200)||null,utm_medium:(qs0.get('utm_medium')||'').slice(0,200)||null,utm_campaign:(qs0.get('utm_campaign')||'').slice(0,200)||null}).catch(function(){});
+    }
+  }
   window.scTrack = track;
 
   var banner = document.getElementById('cookie-banner');
@@ -86,7 +102,13 @@
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     function success(){ ok.classList.remove('hidden'); form.reset(); restoreHidden(); btn.disabled=false; track('generate_lead',{role:data.role, value:1, currency:'PLN'}); }
     function fail(msg){ err.textContent = msg; err.classList.remove('hidden'); btn.disabled=false; track('form_error'); }
-    if(cfg.FORM_ENDPOINT){
+    function lead(){
+      var n=function(k){ return (data[k]||'').toString().trim()||null; };
+      return {name:n('name'),email:n('email'),message:n('message'),plan:n('role'),consent:!!data.consent,utm_source:n('utm_source'),utm_medium:n('utm_medium'),utm_campaign:n('utm_campaign'),utm_content:n('utm_content'),referrer:(document.referrer||'').slice(0,500)||null,page_url:(n('page_url')||'').slice(0,500)||null};
+    }
+    if(sbOk){
+      sbInsert('leads', lead()).then(success).catch(function(){ fail('Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na '+cfg.CONTACT_EMAIL+'.'); });
+    } else if(cfg.FORM_ENDPOINT){
       fetch(cfg.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
         .then(function(r){ if(r.ok) success(); else fail('Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na '+cfg.CONTACT_EMAIL+'.'); })
         .catch(function(){ fail('Brak połączenia. Spróbuj ponownie lub napisz na '+cfg.CONTACT_EMAIL+'.'); });
