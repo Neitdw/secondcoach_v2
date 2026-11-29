@@ -1,0 +1,90 @@
+<!-- ===== Baner zgody na cookies + analityka GA4 (Consent Mode v2) ===== -->
+<div id="cookie-banner" class="hidden fixed bottom-0 inset-x-0 z-[60] p-3 sm:p-4" role="dialog" aria-live="polite" aria-label="Zgoda na cookies">
+  <div class="max-w-3xl mx-auto bg-white border border-slate-200 rounded-xl shadow-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+    <p class="text-sm text-slate-700 leading-relaxed flex-1">Używamy cookies analitycznych (Google Analytics), aby sprawdzać, skąd przychodzą odwiedzający i ulepszać stronę. Wyrażasz zgodę? <a class="underline text-primary" href="privacy.html">Polityka prywatności</a></p>
+    <div class="flex gap-2 shrink-0">
+      <button id="cookie-reject" type="button" class="px-4 py-2.5 rounded-full border border-slate-300 text-slate-800 text-sm font-semibold hover:bg-slate-50">Odrzucam</button>
+      <button id="cookie-accept" type="button" class="px-5 py-2.5 rounded-full bg-primary text-white text-sm font-bold hover:bg-green-800">Akceptuję</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var cfg = window.SC_CONFIG || {};
+  var gaOk = /^G-[A-Z0-9]{6,}$/.test(cfg.GA_ID||'') && cfg.GA_ID !== 'G-XXXXXXXXXX';
+  var loaded = false;
+  function loadGA(){
+    if(loaded || !gaOk) return; loaded = true;
+    var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+cfg.GA_ID; document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', cfg.GA_ID, {anonymize_ip:true});
+  }
+  function track(name, params){ if(gaOk && loaded){ gtag('event', name, params||{}); } else if(window.console && location.hostname.match(/localhost|127\.0\.0\.1/)){ console.log('[track]', name, params); } }
+  window.scTrack = track;
+
+  var banner = document.getElementById('cookie-banner');
+  var stored = null; try{ stored = localStorage.getItem('sc_consent'); }catch(e){}
+  if(stored === 'granted'){ loadGA(); }
+  else if(stored !== 'denied'){ banner.classList.remove('hidden'); }
+  function setConsent(v){
+    try{ localStorage.setItem('sc_consent', v); }catch(e){}
+    gtag('consent','update',{analytics_storage: v});
+    banner.classList.add('hidden');
+    if(v==='granted') loadGA();
+  }
+  document.getElementById('cookie-accept').addEventListener('click', function(){ setConsent('granted'); });
+  document.getElementById('cookie-reject').addEventListener('click', function(){ setConsent('denied'); });
+
+  // --- UTM -> ukryte pola formularza
+  var qs = new URLSearchParams(location.search), form = document.getElementById('second-coach-lead-form');
+  ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ var el=form.querySelector('[name='+k+']'); if(el) el.value = qs.get(k)||''; });
+  form.querySelector('[name=page_url]').value = location.href;
+
+  // --- Kliknięcia CTA
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-cta]'); if(!a) return;
+    var sec = a.closest('section'); 
+    track('cta_click', {cta_text: (a.textContent||'').trim().slice(0,60), cta_section: sec ? (sec.id||'hero') : (a.closest('header')?'header':'other')});
+  });
+  // --- Widoczność sekcji
+  if('IntersectionObserver' in window){
+    var seen = {}, io = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting && !seen[x.target.id]){ seen[x.target.id]=1; track('section_view',{section_id:x.target.id}); } }); },{threshold:0.35});
+    document.querySelectorAll('section[id]').forEach(function(sec){ io.observe(sec); });
+  }
+  // --- Głębokość przewijania
+  var marks = [25,50,75,90], hit = {};
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement, p = (h.scrollTop + window.innerHeight) / h.scrollHeight * 100;
+    marks.forEach(function(m){ if(p>=m && !hit[m]){ hit[m]=1; track('scroll_depth',{percent:m}); } });
+  }, {passive:true});
+  // --- Kalkulator i symulator (interakcje)
+  var calcDone = false;
+  ['calc-coaches-slider','calc-sessions-slider','toggle-video-analysis','toggle-individual-reports','calc-tier-selector'].forEach(function(id){
+    var el = document.getElementById(id); if(!el) return;
+    el.addEventListener(id==='calc-tier-selector'?'click':'input', function(){ if(!calcDone){ calcDone=true; track('calculator_use'); } });
+  });
+  document.querySelectorAll('.phase-btn').forEach(function(b){ b.addEventListener('click', function(){ track('simulator_use',{phase:b.id}); }); });
+  // --- Formularz
+  var started = false;
+  form.addEventListener('focusin', function(){ if(!started){ started=true; track('form_start'); } });
+  var err = document.getElementById('form-error'), ok = document.getElementById('form-feedback');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault(); err.classList.add('hidden'); ok.classList.add('hidden');
+    if(form.website.value){ return; } // honeypot
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    var data = {}; new FormData(form).forEach(function(v,k){ if(k!=='website') data[k]=v; });
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+    function success(){ ok.classList.remove('hidden'); form.reset(); btn.disabled=false; track('generate_lead',{role:data.role, value:1, currency:'PLN'}); if(window.gtag && gaOk){ } }
+    function fail(msg){ err.textContent = msg; err.classList.remove('hidden'); btn.disabled=false; track('form_error'); }
+    if(cfg.FORM_ENDPOINT){
+      fetch(cfg.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){ if(r.ok) success(); else fail('Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na '+cfg.CONTACT_EMAIL+'.'); })
+        .catch(function(){ fail('Brak połączenia. Spróbuj ponownie lub napisz na '+cfg.CONTACT_EMAIL+'.'); });
+    } else {
+      var body = 'Imię i nazwisko: '+data.name+'\nE-mail: '+data.email+'\nRola: '+data.role+'\n\n'+data.message;
+      location.href = 'mailto:'+cfg.CONTACT_EMAIL+'?subject='+encodeURIComponent('Konsultacja Second Coach')+'&body='+encodeURIComponent(body);
+      success();
+    }
+  });
+})();
+</script>

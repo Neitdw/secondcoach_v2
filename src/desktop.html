@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>Second Coach - Player's Code</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; background-color: #f8f9ff; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+
+    @keyframes pulseDot { 0%, 100% { opacity: 0.4; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.15); } }
+    @keyframes dashOffset { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+    @keyframes playerFloat1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(5px, -4px); } }
+    @keyframes playerFloat2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, 5px); } }
+    @keyframes opponentPress { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-10px, 3px); } }
+    @keyframes liveGlow { 0%, 100% { box-shadow: 0 0 6px #15803d, 0 0 14px rgba(21,128,61,0.25); opacity: 0.9; } 50% { box-shadow: 0 0 12px #15803d, 0 0 20px rgba(21,128,61,0.55); opacity: 1; } }
+
+    .tactical-node { transition: top 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.25s ease; }
+    .tactical-line { transition: d 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .animated-dash { animation: dashOffset 2.2s linear infinite; }
+    .node-float-1 { animation: playerFloat1 4s ease-in-out infinite; }
+    .node-float-2 { animation: playerFloat2 4.5s ease-in-out infinite; }
+    .opponent-press { animation: opponentPress 3.5s ease-in-out infinite; }
+    .live-pulse-badge { animation: liveGlow 2s ease-in-out infinite; }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      height: 8px;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: #15803d;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.4);
+      border: 2px solid #ffffff;
+      transition: transform 0.15s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type=range]::-moz-range-thumb {
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: #15803d;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.4);
+      border: 2px solid #ffffff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animated-dash, .node-float-1, .node-float-2, .opponent-press, .live-pulse-badge {
+        animation: none !important;
+      }
+      .tactical-node, .tactical-line {
+        transition: none !important;
+      }
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "inverse-surface": "#213145",
+            "surface-variant": "#e2e8f0",
+            "tertiary": "#00652b",
+            "outline-variant": "#e2e8f0",
+            "on-primary-container": "#ffffff",
+            "primary": "#15803d",
+            "secondary-container": "#f1f5f9",
+            "inverse-primary": "#79db8d",
+            "on-secondary": "#ffffff",
+            "surface-container-low": "#f8fafc",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-high": "#e2e8f0",
+            "on-error": "#ffffff",
+            "error": "#b91c1c",
+            "on-secondary-container": "#334155",
+            "tertiary-container": "#15803d",
+            "on-tertiary-container": "#ffffff",
+            "on-surface-variant": "#475569",
+            "surface-bright": "#ffffff",
+            "surface-tint": "#15803d",
+            "on-error-container": "#7f1d1d",
+            "surface-dim": "#cbd5e1",
+            "error-container": "#fee2e2",
+            "surface-container": "#f1f5f9",
+            "on-surface": "#0f172a",
+            "background": "#ffffff",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#475569",
+            "on-tertiary": "#ffffff",
+            "on-background": "#0f172a",
+            "surface": "#ffffff",
+            "primary-container": "#15803d",
+            "outline": "#94a3b8",
+            "surface-container-highest": "#cbd5e1"
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "0.75rem",
+            "xl": "1rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "gutter-desktop": "1.5rem",
+            "margin": "1.5rem",
+            "gutter": "1.25rem",
+            "space-2xl": "3rem",
+            "space-md": "1rem",
+            "margin-desktop": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.25rem",
+            "margin-lg": "4rem"
+          },
+          fontFamily: {
+            "headline-lg": ["Space Grotesk", "sans-serif"],
+            "headline-xl": ["Space Grotesk", "sans-serif"],
+            "headline-md": ["Space Grotesk", "sans-serif"],
+            "headline-sm": ["Space Grotesk", "sans-serif"],
+            "body-lg": ["Hanken Grotesk", "sans-serif"],
+            "body-md": ["Hanken Grotesk", "sans-serif"],
+            "body-sm": ["Hanken Grotesk", "sans-serif"],
+            "label-lg": ["Space Grotesk", "sans-serif"],
+            "label-md": ["JetBrains Mono", "monospace"],
+            "label-sm": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-white">
+<!-- ========================================================================= -->
+<!-- HEADER / NAVIGATION (Clean Light Header) -->
+<!-- ========================================================================= -->
+<header class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200">
+<div class="h-20 w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="relative flex items-center justify-center w-10 h-10 rounded-lg bg-green-50 border border-green-200 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">sports_soccer</span>
+<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-primary shadow-sm"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-lg text-slate-900 tracking-tight font-extrabold">SC</span>
+<span class="font-headline-sm text-lg text-primary tracking-tight font-extrabold">Second Coach</span>
+</div>
+<span class="font-label-sm text-[11px] text-slate-500 tracking-wider uppercase">Player's Code AI</span>
+</div>
+</div>
+<nav class="hidden xl:flex items-center gap-1 bg-slate-100/90 px-3 py-1.5 rounded-full border border-slate-200">
+<a aria-current="page" class="px-4 py-1.5 rounded-full bg-white text-primary font-bold shadow-xs text-sm" data-path="korzysci" href="#">Korzyści</a>
+<a class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="jak-dziala" href="#jak-dziala">Jak działa</a>
+<a class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="mozliwosci" href="#mozliwosci">Możliwości</a>
+<a class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="cennik" href="#cennik">Cennik &amp; ROI</a>
+<a class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="o-produkcie" href="#o-produkcie">O produkcie</a>
+<a class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="kontakt" href="#kontakt">Kontakt</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white font-label-lg text-sm font-bold shadow-md hover:bg-green-800 hover:shadow-lg hover:scale-[1.02] transition-all" data-path="kontakt" href="#kontakt">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+<span>Porozmawiaj o Second Coach</span>
+</a>
+<div class="w-9 h-9 rounded-full bg-green-50 border border-green-200 flex items-center justify-center text-primary font-bold shadow-xs">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-20 bg-white min-h-screen">
+<div class="flex flex-col w-full text-slate-900">
+<!-- ========================================================================= -->
+<!-- HERO SECTION: Light Theme with Coach Graphic & Tablet HUD -->
+<!-- ========================================================================= -->
+<section class="relative w-full overflow-hidden min-h-[640px] lg:min-h-[720px] flex items-center bg-gradient-to-b from-slate-50 via-white to-slate-50 border-b border-slate-200">
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<img alt="Second Coach - Trener z holograficznym panelem taktycznym" class="w-full h-full object-cover object-center scale-100 opacity-95" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFTHGvoS9bjpfPRlzNAl1S1d_dEtS0x6bTadTI5lzG0uA1Pmv9GUgayd0TSDqYkUD8DMZ4SWET5L-zKCAnv1zy4-zL4_mC27VF0T83587xpfXsW0nZaT84dpb_RwRJblIxRq8CRzAw6_x7rJDCdlmmf_YjaT1dydum8uhELov0COKRajNMsEK-OwuSRkGcsc21IULbrFZJKJfDBY1E5zCryrG1400jYlD3GHlW6Cb96Pg1dO2b8fZq"/>
+<div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent lg:w-3/5"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/40"></div>
+<div class="absolute -top-24 left-1/4 w-[500px] h-[500px] bg-green-200/25 blur-[120px] rounded-full"></div>
+</div>
+<div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 py-12 md:py-16">
+<div class="max-w-2xl flex flex-col gap-5">
+<div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white/90 text-primary border border-green-200 backdrop-blur-md shadow-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-xs uppercase tracking-wider font-semibold">AI Tactical Assistant • UEFA Pro Standards</span>
+</div>
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-xl text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 font-extrabold leading-[1.1]">
+<span class="italic font-black text-slate-900">Twój</span><br/>
+<span class="italic font-black text-primary">drugi trener.</span>
+</h1>
+<svg class="w-56 h-3 text-primary -mt-1" fill="none" viewbox="0 0 220 12" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 8C50 2 150 1 218 8" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+</div>
+<p class="font-body-lg text-lg text-slate-600 leading-relaxed max-w-xl font-medium">
+              Wszystkie dane, materiały i analizy w jednym miejscu, aby szybciej planować, decydować i rozwijać zespół.
+            </p>
+<div class="grid grid-cols-3 gap-4 py-2 max-w-lg">
+<div class="flex flex-col items-start gap-1 p-2 rounded-lg bg-white/80 border border-slate-200/70 shadow-xs">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+</div>
+<span class="font-headline-sm text-xs sm:text-sm text-slate-900 font-bold leading-tight">Planowanie treningów</span>
+</div>
+<div class="flex flex-col items-start gap-1 p-2 rounded-lg bg-white/80 border border-slate-200/70 shadow-xs">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[24px]">bar_chart</span>
+</div>
+<span class="font-headline-sm text-xs sm:text-sm text-slate-900 font-bold leading-tight">Analiza rywala</span>
+</div>
+<div class="flex flex-col items-start gap-1 p-2 rounded-lg bg-white/80 border border-slate-200/70 shadow-xs">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[24px]">groups</span>
+</div>
+<span class="font-headline-sm text-xs sm:text-sm text-slate-900 font-bold leading-tight">Rozwój zawodników</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-white font-label-lg text-sm sm:text-base font-bold shadow-md hover:bg-green-800 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all" href="#kontakt">
+<span>Zobacz, jak działa Second Coach</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/90 border border-slate-300 text-slate-800 hover:text-primary hover:border-green-400 backdrop-blur-md transition-all font-label-lg text-sm sm:text-base font-semibold shadow-xs hover:scale-[1.02]" href="#mozliwosci">
+<span class="material-symbols-outlined text-[20px] text-primary">play_circle</span>
+<span>Krótki podgląd</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- TRUSTED BY / COACH METRICS STRIP (Lightweight) -->
+<!-- ========================================================================= -->
+<section class="w-full bg-slate-50 py-4 border-b border-slate-200">
+<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-4 text-slate-500">
+<div class="flex items-center gap-2 font-label-sm text-xs sm:text-sm uppercase tracking-wider font-semibold text-slate-700">
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+<span>Standardy Ekstraklasy • 1. Ligi • UEFA Academy</span>
+</div>
+<div class="flex items-center gap-6 font-label-sm text-xs sm:text-sm">
+<span class="flex items-center gap-1.5"><strong class="text-slate-900 font-extrabold text-sm sm:text-base">14,200+</strong> Konspektów</span>
+<span class="flex items-center gap-1.5"><strong class="text-slate-900 font-extrabold text-sm sm:text-base">1,850+</strong> Raportów o rywalu</span>
+<span class="flex items-center gap-1.5"><strong class="text-slate-900 font-extrabold text-sm sm:text-base">99.4%</strong> Spójności z modelem</span>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION: CO MOŻESZ ZROBIĆ Z SECOND COACH? (Możliwości & Bento Grid) -->
+<!-- ========================================================================= -->
+<section class="w-full py-16 lg:py-20 relative bg-white" id="mozliwosci">
+<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex flex-col gap-12">
+<!-- Section Header -->
+<div class="flex flex-col gap-2 max-w-2xl">
+<div class="w-12 h-1 rounded-full bg-primary shadow-xs"></div>
+<h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">
+              Co możesz zrobić z <span class="text-primary">Second Coach?</span>
+</h2>
+<p class="font-body-lg text-base sm:text-lg text-slate-600">
+              Narzędzie zaprojektowane przez trenerów dla trenerów. Przekształca surowe notatki, wideo i bazę ćwiczeń w spójny ekosystem taktyczny.
+            </p>
+</div>
+<!-- 4 Core Feature Cards Grid (Clean white cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Feature 1 -->
+<div class="group relative flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50 transition-all hover:scale-[1.01] shadow-sm hover:shadow-md border border-slate-200 hover:border-green-300">
+<div class="flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shadow-xs">
+<span class="material-symbols-outlined text-[26px]">edit_calendar</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-md text-xl text-slate-900 font-bold group-hover:text-primary transition-colors">
+                    Zaplanuj trening
+                  </h3>
+<p class="font-body-md text-sm text-slate-600 leading-relaxed">
+                    Otrzymaj konspekt dopasowany do celu, rywala i dostępnej kadry. System uwzględnia obciążenia i mikrocykl tygodniowy.
+                  </p>
+</div>
+</div>
+<div class="pt-6 flex items-center justify-between text-slate-500 font-label-sm text-xs border-t border-slate-100 mt-4">
+<span class="tracking-wide">DOKŁADNOŚĆ FAZY</span>
+<span class="font-bold text-primary">100% SPÓJNOŚĆ</span>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="group relative flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50 transition-all hover:scale-[1.01] shadow-sm hover:shadow-md border border-slate-200 hover:border-green-300">
+<div class="flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shadow-xs">
+<span class="material-symbols-outlined text-[26px]">insights</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-md text-xl text-slate-900 font-bold group-hover:text-primary transition-colors">
+                    Przeanalizuj rywala
+                  </h3>
+<p class="font-body-md text-sm text-slate-600 leading-relaxed">
+                    Szybko zbierz kluczowe informacje i przygotuj wnioski do meczu. Wykryj luki między formacjami i powtarzalne schematy stałych fragmentów.
+                  </p>
+</div>
+</div>
+<div class="pt-6 flex items-center justify-between text-slate-500 font-label-sm text-xs border-t border-slate-100 mt-4">
+<span class="tracking-wide">CZAS ANALIZY</span>
+<span class="font-bold text-primary">&lt; 3 MINUTY</span>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="group relative flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50 transition-all hover:scale-[1.01] shadow-sm hover:shadow-md border border-slate-200 hover:border-green-300">
+<div class="flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shadow-xs">
+<span class="material-symbols-outlined text-[26px]">person_check</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-md text-xl text-slate-900 font-bold group-hover:text-primary transition-colors">
+                    Oceń rozwój gracza
+                  </h3>
+<p class="font-body-md text-sm text-slate-600 leading-relaxed">
+                    Uporządkuj obserwacje i zobacz, na czym skupić dalszą pracę indywidualną. Generuj raporty progresu dla zawodnika i rodziców w akademii.
+                  </p>
+</div>
+</div>
+<div class="pt-6 flex items-center justify-between text-slate-500 font-label-sm text-xs border-t border-slate-100 mt-4">
+<span class="tracking-wide">KARTOTEKA PIŁKARZA</span>
+<span class="font-bold text-primary">PROFIL 360°</span>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="group relative flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50 transition-all hover:scale-[1.01] shadow-sm hover:shadow-md border border-slate-200 hover:border-green-300">
+<div class="flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shadow-xs">
+<span class="material-symbols-outlined text-[26px]">groups_3</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-md text-xl text-slate-900 font-bold group-hover:text-primary transition-colors">
+                    Warianty kadrowe
+                  </h3>
+<p class="font-body-md text-sm text-slate-600 leading-relaxed">
+                    Przeanalizuj dostępne opcje i dobierz rozwiązanie do sytuacji zespołu. Kartki, urazy, rotacje w meczach co 3 dni – symuluj scenariusze.
+                  </p>
+</div>
+</div>
+<div class="pt-6 flex items-center justify-between text-slate-500 font-label-sm text-xs border-t border-slate-100 mt-4">
+<span class="tracking-wide">SYMULACJE JEDENASTKI</span>
+<span class="font-bold text-primary">DYNAMIC MATRIX</span>
+</div>
+</div>
+</div>
+<!-- Tactical Visual Showcase Card: Light Tactical Pitch Diagram -->
+<div class="w-full rounded-2xl bg-slate-50 p-6 md:p-8 shadow-sm border border-slate-200">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-5 flex flex-col gap-4">
+<span class="px-3 py-1 rounded-full bg-green-100 text-primary font-label-sm text-xs font-bold self-start border border-green-300">
+                  ARCHITEKTURA PLAYER'S CODE
+                </span>
+<h3 class="font-headline-md text-2xl sm:text-3xl text-slate-900 font-extrabold leading-tight">
+                  Model Gry staje się żywą bazą, nie martwym dokumentem w PDF.
+                </h3>
+<p class="font-body-md text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Zamiast szukać w dziesiątkach folderów, zadaj pytanie o fazę przejścia z obrony do ataku. Second Coach dobiera wiertła treningowe (drille), które Twój sztab wgrał do systemu, zoptymalizowane pod profil przeciwnika.
+                </p>
+<!-- Interactive Phase Selector Buttons -->
+<div class="flex flex-col gap-2 pt-2">
+<span class="font-label-sm text-xs text-slate-500 uppercase tracking-wider font-semibold">Wybierz fazę gry do symulacji:</span>
+<div class="flex flex-wrap gap-2">
+<button class="phase-btn px-3 py-1.5 rounded-full text-xs font-label-sm font-bold bg-primary text-white shadow-sm transition-all" id="phase-btn-attack" onclick="setTacticalPhase('attack')">
+                      Faza ataku (Budowanie)
+                    </button>
+<button class="phase-btn px-3 py-1.5 rounded-full text-xs font-label-sm font-semibold bg-white text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 transition-all shadow-2xs" id="phase-btn-defense" onclick="setTacticalPhase('defense')">
+                      Faza obrony (Wysoki pressing)
+                    </button>
+<button class="phase-btn px-3 py-1.5 rounded-full text-xs font-label-sm font-semibold bg-white text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 transition-all shadow-2xs" id="phase-btn-transition" onclick="setTacticalPhase('transition')">
+                      Przejście A → O
+                    </button>
+</div>
+</div>
+<div class="flex items-center gap-6 pt-2">
+<div class="flex items-center gap-1.5 text-slate-800 font-label-md text-xs sm:text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span>Baza UEFA Pro</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-800 font-label-md text-xs sm:text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span>Prywatność danych klubu</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 rounded-xl bg-white p-4 md:p-6 shadow-sm border border-slate-200">
+<div class="flex items-center justify-between pb-3 border-b border-slate-200">
+<span class="font-label-sm text-xs font-bold text-primary uppercase flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary live-pulse-badge"></span>
+                    RADAR PRZYGOTOWANIA MECZOWEGO
+                  </span>
+<span class="font-label-sm text-xs text-slate-500 font-medium" id="current-phase-label">TRYB: BUDOWANIE ATAKU (OTWARCIE)</span>
+</div>
+<!-- Interactive Tactical Pitch Diagram (Light Styled Pitch) -->
+<div class="relative w-full h-64 md:h-72 rounded-lg bg-emerald-900 flex items-center justify-center overflow-hidden border border-emerald-800 mt-4 select-none shadow-inner" id="radar-pitch-container">
+<!-- Pitch Vector Lines -->
+<svg class="absolute inset-0 w-full h-full text-white/35 stroke-current" fill="none" stroke-width="1.5">
+<rect height="90%" rx="6" width="96%" x="2%" y="5%"></rect>
+<line x1="50%" x2="50%" y1="5%" y2="95%"></line>
+<circle cx="50%" cy="50%" r="44"></circle>
+<rect height="48%" width="14%" x="2%" y="26%"></rect>
+<rect height="48%" width="14%" x="84%" y="26%"></rect>
+<!-- Passing Lines -->
+<path class="stroke-lime-400 stroke-[2.5] animated-dash" d="M 120 180 C 190 120, 240 140, 310 100" id="radar-pass-line-1" stroke-dasharray="4 4"></path>
+<path class="stroke-emerald-200 stroke-[2] animated-dash" d="M 310 100 L 460 70" id="radar-pass-line-2" stroke-dasharray="3 3"></path>
+</svg>
+<!-- Hotspot Strefa 14 -->
+<div class="zone-hotspot absolute top-1/4 left-[42%] w-24 h-16 border border-dashed border-lime-300/50 rounded bg-lime-400/10 hover:bg-lime-400/20 transition-all cursor-pointer flex items-center justify-center" onclick="selectZoneInfo('strefa14')" title="Kliknij: Analiza Strefy 14">
+<span class="text-[9px] font-label-sm text-lime-300 uppercase tracking-wider font-semibold">Strefa 14</span>
+</div>
+<!-- Hotspot Skrzydło -->
+<div class="zone-hotspot absolute bottom-4 left-[20%] w-32 h-10 border border-dashed border-white/40 rounded bg-white/10 hover:bg-white/20 transition-all cursor-pointer flex items-center justify-center" onclick="selectZoneInfo('wing')" title="Kliknij: Korytarz boczny">
+<span class="text-[9px] font-label-sm text-emerald-200 uppercase tracking-wider font-semibold">Boczny sektor</span>
+</div>
+<!-- Player Nodes -->
+<div class="tactical-node absolute flex flex-col items-center cursor-pointer group z-20" id="radar-node-8" onclick="selectZoneInfo('strefa14')" style="top: 28%; left: 32%;">
+<div class="w-7 h-7 rounded-full bg-white text-emerald-900 border-2 border-primary flex items-center justify-center font-bold text-xs shadow-md group-hover:scale-125 transition-transform">
+                      8
+                    </div>
+<span class="text-[10px] font-label-sm text-slate-900 bg-white/95 border border-slate-200 px-1.5 py-0.5 rounded mt-1 shadow-sm whitespace-nowrap font-medium">Strefa 14</span>
+</div>
+<div class="tactical-node absolute flex flex-col items-center cursor-pointer group z-20" id="radar-node-6" onclick="selectZoneInfo('asekuracja')" style="top: 62%; left: 30%;">
+<div class="w-7 h-7 rounded-full bg-white text-emerald-900 border-2 border-primary flex items-center justify-center font-bold text-xs shadow-md group-hover:scale-125 transition-transform">
+                      6
+                    </div>
+<span class="text-[10px] font-label-sm text-slate-900 bg-white/95 border border-slate-200 px-1.5 py-0.5 rounded mt-1 shadow-sm whitespace-nowrap font-medium">Asekuracja</span>
+</div>
+<div class="tactical-node absolute flex flex-col items-center cursor-pointer group z-20" id="radar-node-10" onclick="selectZoneInfo('wing')" style="top: 20%; left: 62%;">
+<div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-300 font-extrabold flex items-center justify-center text-xs shadow-md group-hover:scale-125 transition-transform">
+                      10
+                    </div>
+<span class="text-[10px] font-label-sm text-slate-900 bg-white/95 border border-slate-200 px-1.5 py-0.5 rounded mt-1 shadow-sm whitespace-nowrap font-medium">Rozegranie</span>
+</div>
+<div class="tactical-node absolute flex flex-col items-center cursor-pointer group z-20" id="radar-node-9" onclick="selectZoneInfo('pressing')" style="top: 35%; right: 24%;">
+<div class="w-7 h-7 rounded-full bg-rose-50 text-rose-700 border-2 border-rose-500 flex items-center justify-center font-bold text-xs shadow-md group-hover:scale-125 transition-transform opponent-press">
+                      9
+                    </div>
+<span class="text-[10px] font-label-sm text-rose-700 bg-white/95 border border-rose-200 px-1.5 py-0.5 rounded mt-1 shadow-sm whitespace-nowrap font-medium">Pressing Rywala</span>
+</div>
+<!-- Tactical Tooltip Overlay -->
+<div class="absolute top-3 right-3 bg-white/95 border border-slate-200 p-2.5 rounded-lg shadow-lg z-30 max-w-[210px] backdrop-blur-md transition-all" id="tactical-info-box">
+<div class="flex items-center justify-between text-[11px] font-bold text-primary mb-1">
+<span id="tooltip-title">Strefa 14 (Środek)</span>
+<span class="material-symbols-outlined text-[14px]">insights</span>
+</div>
+<p class="text-[10px] text-slate-600 leading-tight mb-1.5 font-normal" id="tooltip-desc">
+                      Wysoka przestrzeń decyzyjna. Pomocnik nr 8 absorbuje drugą linię.
+                    </p>
+<div class="flex items-center justify-between text-[9px] font-label-sm text-slate-500 pt-1 border-t border-slate-100">
+<span id="tooltip-metric-label">Zagrożenie xG:</span>
+<span class="text-primary font-bold" id="tooltip-metric-val">0.42 / akcję</span>
+</div>
+</div>
+<!-- Formation Status Pill -->
+<div class="absolute bottom-3 right-3 bg-white/95 border border-slate-200 px-3 py-1 rounded-full text-slate-800 font-label-sm text-xs flex items-center gap-1.5 shadow-md z-20 font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">sync</span>
+<span id="formation-status-text">Układ w ataku: 1-4-3-3 (szerokie rozciągnięcie)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION: JAK DZIAŁA SECOND COACH? (4-Step Light Cards) -->
+<!-- ========================================================================= -->
+<section class="w-full py-16 lg:py-20 bg-slate-50 relative border-t border-b border-slate-200" id="jak-dziala">
+<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex flex-col gap-12">
+<!-- Section Header -->
+<div class="flex flex-col gap-2 items-center text-center max-w-2xl mx-auto">
+<div class="w-12 h-1 rounded-full bg-primary shadow-xs"></div>
+<h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">
+              Jak działa <span class="text-primary">Second Coach?</span>
+</h2>
+<p class="font-body-lg text-base sm:text-lg text-slate-600">
+              Cztery proste kroki, które skracają proces decyzyjny z godzin do sekund. Pełna kontrola zawsze pozostaje po stronie trenera.
+            </p>
+</div>
+<!-- 4 Process Step Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+<!-- Step 1 -->
+<div class="flex flex-col gap-4 p-6 rounded-xl bg-white shadow-sm hover:shadow-md relative group hover:bg-slate-50/50 transition-all border border-slate-200 hover:border-green-300">
+<div class="flex items-center justify-between">
+<span class="w-10 h-10 rounded-full bg-green-100 text-primary flex items-center justify-center font-extrabold font-headline-sm text-lg group-hover:scale-110 transition-transform">
+                  1
+                </span>
+<span class="material-symbols-outlined text-slate-400 text-[22px] group-hover:text-primary transition-colors">chat</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-sm text-lg text-slate-900 font-bold">
+                  Pytanie
+                </h3>
+<p class="font-body-md text-sm text-slate-600 leading-relaxed">
+                  Zadajesz konkretne pytanie związane z Twoją pracą – od modyfikacji ćwiczenia po założenia meczowe pod pressing rywala.
+                </p>
+</div>
+<div class="pt-3 border-t border-slate-100 mt-2">
+<span class="font-label-sm text-xs text-primary font-semibold uppercase">„Ułóż 60-minutowy trening...”</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col gap-4 p-6 rounded-xl bg-white shadow-sm hover:shadow-md relative group hover:bg-slate-50/50 transition-all border border-slate-200 hover:border-green-300">
+<div class="flex items-center justify-between">
+<span class="w-10 h-10 rounded-full bg-green-100 text-primary flex items-center justify-center font-extrabold font-headline-sm text-lg group-hover:scale-110 transition-transform">
+                  2
+                </span>
+<span class="material-symbols-outlined text-slate-400 text-[22px] group-hover:text-primary transition-colors">folder_special</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-sm text-lg text-slate-900 font-bold">
+                  Twoje materiały
+                </h3>
+<p class="font-body-md text-sm text-slate-600 leading-relaxed">
+                  Second Coach sięga do Twoich materiałów: treningów, założeń taktycznych, analizy rywali oraz aktualnej dostępności kadry.
+                </p>
+</div>
+<div class="pt-3 border-t border-slate-100 mt-2">
+<span class="font-label-sm text-xs text-slate-500 font-semibold uppercase">Baza wiedzy sztabu</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col gap-4 p-6 rounded-xl bg-white shadow-sm hover:shadow-md relative group hover:bg-slate-50/50 transition-all border border-slate-200 hover:border-green-300">
+<div class="flex items-center justify-between">
+<span class="w-10 h-10 rounded-full bg-green-100 text-primary flex items-center justify-center font-extrabold font-headline-sm text-lg group-hover:scale-110 transition-transform">
+                  3
+                </span>
+<span class="material-symbols-outlined text-slate-400 text-[22px] group-hover:text-primary transition-colors">auto_awesome</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-sm text-lg text-slate-900 font-bold">
+                  Propozycja
+                </h3>
+<p class="font-body-md text-sm text-slate-600 leading-relaxed">
+                  Otrzymujesz uporządkowaną propozycję konspektu, planu taktycznego lub raportu – gotową do natychmiastowego wykorzystania na boisku.
+                </p>
+</div>
+<div class="pt-3 border-t border-slate-100 mt-2">
+<span class="font-label-sm text-xs text-slate-500 font-semibold uppercase">Struktura czasowa &amp; cel</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col gap-4 p-6 rounded-xl bg-white shadow-sm hover:shadow-md relative group hover:bg-slate-50/50 transition-all border border-slate-200 hover:border-green-300">
+<div class="flex items-center justify-between">
+<span class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-extrabold font-headline-sm text-lg shadow-sm group-hover:scale-110 transition-transform">
+                  4
+                </span>
+<span class="material-symbols-outlined text-primary text-[22px]">gavel</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-sm text-lg text-slate-900 font-bold">
+                  Decyzja trenera
+                </h3>
+<p class="font-body-md text-sm text-slate-600 leading-relaxed">
+                  Analizujesz, weryfikujesz i wybierasz rozwiązanie, które najlepiej pasuje do Twojego zespołu. To Ty jesteś szefem sztabu.
+                </p>
+</div>
+<div class="pt-3 border-t border-slate-100 mt-2">
+<span class="font-label-sm text-xs text-primary font-bold uppercase">Autonomia szkoleniowa</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION: O SECOND COACH (Wartość i zaufanie sztabu) -->
+<!-- ========================================================================= -->
+<section class="w-full py-16 lg:py-20 relative bg-white" id="o-produkcie">
+<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-slate-50 overflow-hidden shadow-sm border border-slate-200">
+<!-- Left: Editorial Content -->
+<div class="lg:col-span-6 p-6 sm:p-10 flex flex-col gap-5">
+<div class="w-12 h-1 rounded-full bg-primary shadow-xs"></div>
+<h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">
+                O <span class="text-primary">Second Coach</span>
+</h2>
+<p class="font-body-lg text-base sm:text-lg text-slate-700 leading-relaxed">
+                Second Coach to Twój asystent trenerski, który łączy Twoją wiedzę, materiały i kontekst zespołu w jednym, prostym narzędziu.
+              </p>
+<p class="font-body-md text-sm sm:text-base text-slate-600 leading-relaxed">
+                Wspiera Cię w codziennej pracy – od planowania treningów, przez wnikliwą analizę rywali, po ocenę zawodników i decyzje kadrowe. Nie zastępuje trenera – daje mu do ręki zaawansowany sztab analityczny dostępny 24/7 na telefonie, tablecie i laptopie.
+              </p>
+<div class="grid grid-cols-2 gap-3 pt-2">
+<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<span class="material-symbols-outlined text-primary text-[20px]">database</span>
+<span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">Prywatne repozytorium</span>
+</div>
+<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
+<span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">Szyfrowanie end-to-end</span>
+</div>
+<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<span class="material-symbols-outlined text-primary text-[20px]">devices</span>
+<span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">iPad · Laptop · Smartfon</span>
+</div>
+<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<span class="material-symbols-outlined text-primary text-[20px]">sync</span>
+<span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">Synchronizacja sztabu</span>
+</div>
+</div>
+<div class="pt-2">
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-primary text-white font-label-lg text-sm sm:text-base font-bold shadow-md hover:bg-green-800 hover:shadow-lg hover:scale-[1.02] transition-all" href="#kontakt">
+<span>Porozmawiaj o Second Coach</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Right: Photo-rich Coach Asset -->
+<div class="lg:col-span-6 h-full min-h-[380px] lg:min-h-[460px] relative overflow-hidden bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVjP352HZZqE3pYjgbdQ8y1_40nL4z5Ruz9GPXnl2ELh4zGwmPRy_lvSszg4mv3kMInaBAfSxmdT9EE-QL2O665dW8MtQFMiCfj0t3nm8T3pMm5aitTvLy4rXQGp1Ne6pxefFGBKWBFW5WwVBkx1v4RKjCWo7ehp2dZJ3S7K10kNC4XeknsNz512CBSzalorgSASL6rJAclWWkwMl0J7-7-CPReXEQVhwacio4cdg')">
+<div class="absolute inset-0 bg-gradient-to-r from-slate-50 via-slate-50/20 to-transparent"></div>
+<!-- Floating Badge on Image (Light Card) -->
+<div class="absolute bottom-6 right-6 p-4 rounded-xl bg-white/95 backdrop-blur-md shadow-lg flex items-center gap-3 border border-slate-200 border-l-4 border-l-primary">
+<div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-primary border border-green-200">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-xs sm:text-sm text-slate-900 font-bold">Player's Code Protocol</span>
+<span class="font-label-sm text-xs text-slate-500">Dedykowany Trenerom UEFA</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION: CENNIK & KALKULATOR OSZCZĘDNOŚCI SZTABU (Light Theme ROI) -->
+<!-- ========================================================================= -->
+<section class="w-full py-16 lg:py-20 relative overflow-hidden bg-slate-50 border-t border-slate-200" id="cennik">
+<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex flex-col gap-12">
+<!-- Section Heading -->
+<div class="flex flex-col gap-2 max-w-3xl">
+<div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white text-primary border border-green-200 shadow-2xs">
+<span class="material-symbols-outlined text-[16px]">calculate</span>
+<span class="font-label-sm text-xs font-bold uppercase tracking-wider">ROI &amp; Efektywność Sztabu</span>
+</div>
+<h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">
+              Kalkulator Oszczędności <span class="text-primary">Sztabu</span>
+</h2>
+<p class="font-body-lg text-base sm:text-lg text-slate-600 leading-relaxed">
+              Sprawdź, ile godzin i budżetu zyskuje Twój klub w skali miesiąca i sezonu dzięki automatyzacji konspektów, analizy wideo i raportów rywala.
+            </p>
+</div>
+<!-- Interactive ROI Calculator Card (Clean Light Two-Column) -->
+<div class="rounded-2xl bg-white p-6 md:p-10 border border-slate-200 shadow-sm relative overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10">
+<!-- LEFT COLUMN: Sliders & Toggles -->
+<div class="lg:col-span-6 flex flex-col gap-6">
+<div class="flex items-center justify-between pb-3 border-b border-slate-200">
+<div class="flex items-center gap-2 text-slate-900">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<span class="font-label-lg text-sm sm:text-base font-bold">Parametry Twojego Sztabu</span>
+</div>
+<span class="text-[11px] font-label-sm text-slate-500 uppercase tracking-wider font-semibold">LIVE CALCULATOR</span>
+</div>
+<!-- Slider 1: Coaches Count -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between font-label-md text-sm">
+<label class="text-slate-800 font-semibold flex items-center gap-1.5" for="calc-coaches-slider">
+<span class="material-symbols-outlined text-primary text-[18px]">group</span>
+                      Liczba trenerów i analityków w sztabie:
+                    </label>
+<span class="px-3 py-0.5 rounded-full bg-green-50 text-primary font-bold font-label-md text-xs sm:text-sm border border-green-200" id="calc-coaches-val">8 osób</span>
+</div>
+<input class="w-full cursor-pointer accent-primary" id="calc-coaches-slider" max="12" min="1" oninput="updateStaffCalculator()" step="1" type="range" value="8"/>
+<div class="flex justify-between text-[11px] font-label-sm text-slate-500 font-medium">
+<span>1 (Solo)</span>
+<span>4 (Sztab)</span>
+<span>8</span>
+<span>12 (Duży klub)</span>
+</div>
+</div>
+<!-- Slider 2: Weekly Sessions -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between font-label-md text-sm">
+<label class="text-slate-800 font-semibold flex items-center gap-1.5" for="calc-sessions-slider">
+<span class="material-symbols-outlined text-primary text-[18px]">sports_soccer</span>
+                      Jednostki treningowe i mecze w tygodniu:
+                    </label>
+<span class="px-3 py-0.5 rounded-full bg-green-50 text-primary font-bold font-label-md text-xs sm:text-sm border border-green-200" id="calc-sessions-val">10 jednostek</span>
+</div>
+<input class="w-full cursor-pointer accent-primary" id="calc-sessions-slider" max="14" min="2" oninput="updateStaffCalculator()" step="1" type="range" value="10"/>
+<div class="flex justify-between text-[11px] font-label-sm text-slate-500 font-medium">
+<span>2 (Amatorski)</span>
+<span>6 (Akademia)</span>
+<span>10</span>
+<span>14 (Mikrocykl Pro)</span>
+</div>
+</div>
+<!-- Tier Switcher Pills -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-sm text-slate-800 font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">military_tech</span>
+                    Poziom rozgrywkowy / Profil zespołu:
+                  </span>
+<div class="grid grid-cols-3 gap-2 p-1.5 rounded-lg bg-slate-100 border border-slate-200" id="calc-tier-selector">
+<button class="tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-bold bg-primary text-white shadow-xs transition-all text-center" data-tier="academy" onclick="setStaffTier('academy')" type="button">
+                      Akademia / CLJ
+                    </button>
+<button class="tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-semibold text-slate-600 hover:text-slate-900 transition-all text-center" data-tier="league" onclick="setStaffTier('league')" type="button">
+                      2. / 1. Liga
+                    </button>
+<button class="tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-semibold text-slate-600 hover:text-slate-900 transition-all text-center" data-tier="pro" onclick="setStaffTier('pro')" type="button">
+                      Ekstraklasa / PRO
+                    </button>
+</div>
+</div>
+<!-- Add-on Feature Toggles -->
+<div class="flex flex-col gap-2 pt-1">
+<span class="font-label-sm text-xs text-slate-500 uppercase tracking-wider font-semibold">Moduły zaawansowane Second Coach:</span>
+<label class="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer border border-slate-200">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">smart_display</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-xs sm:text-sm text-slate-900 font-semibold">Automatyczna analiza wideo rywala</span>
+<span class="text-[11px] text-slate-500">Skanowanie faz i stałych fragmentów (+8h oszczędności/tydzień)</span>
+</div>
+</div>
+<input checked="" class="w-5 h-5 accent-primary rounded cursor-pointer" id="toggle-video-analysis" onchange="updateStaffCalculator()" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer border border-slate-200">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">assignment_ind</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-xs sm:text-sm text-slate-900 font-semibold">Raporty indywidualne (zawodnik / zarząd)</span>
+<span class="text-[11px] text-slate-500">Metryki formy, feedback dla rodziców (+4h oszczędności/tydzień)</span>
+</div>
+</div>
+<input checked="" class="w-5 h-5 accent-primary rounded cursor-pointer" id="toggle-individual-reports" onchange="updateStaffCalculator()" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- RIGHT COLUMN: Results Card -->
+<div class="lg:col-span-6 flex flex-col justify-between p-6 sm:p-8 rounded-xl bg-slate-50 border border-green-200 shadow-sm relative">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-slate-200">
+<span class="font-label-sm text-xs text-primary font-bold uppercase flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary live-pulse-badge"></span>
+                      WYNIK SZACUNKU EFEKTYWNOŚCI
+                    </span>
+<span class="font-label-sm text-[11px] text-slate-500 font-medium">1 SEZON (10 MIESIĘCY)</span>
+</div>
+<!-- Metrics Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4">
+<div class="flex flex-col gap-1 p-4 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<span class="text-xs font-label-sm text-slate-500 uppercase font-semibold">Odzyskany czas sztabu</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight font-headline-xl" id="calc-hours-result">240</span>
+<span class="text-base font-bold text-slate-900">godz. / mc</span>
+</div>
+<span class="text-[11px] text-slate-600 font-label-sm font-medium" id="calc-season-hours">+2 400 roboczogodzin w sezonie</span>
+</div>
+<div class="flex flex-col gap-1 p-4 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<span class="text-xs font-label-sm text-slate-500 uppercase font-semibold">Ekwiwalent wartości pracy</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-headline-xl" id="calc-pln-result">36 000</span>
+<span class="text-base font-bold text-primary">PLN / mc</span>
+</div>
+<span class="text-[11px] text-primary font-label-sm font-bold" id="calc-roi-metric">Wskaźnik ROI: ~820% zwrotu</span>
+</div>
+</div>
+<!-- Context Pill -->
+<div class="p-3 rounded-lg bg-white border border-slate-200 flex items-center gap-3 mb-4 shadow-2xs">
+<div class="w-9 h-9 rounded-full bg-green-50 flex items-center justify-center text-primary shrink-0 border border-green-200">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-xs sm:text-sm text-slate-900 font-bold" id="calc-days-result">+30 pełnych dni roboczych dla sztabu</span>
+<span class="text-[11px] text-slate-500">Czas przeniesiony z żmudnego formatowania PDF na bezpośrednią pracę z piłkarzami.</span>
+</div>
+</div>
+<!-- Progress Ratio Bar -->
+<div class="flex flex-col gap-1.5 mb-6">
+<div class="flex justify-between items-center text-xs font-label-sm">
+<span class="text-slate-800 font-semibold">Podział czasu pracy sztabu trenerskiego:</span>
+<span class="text-primary font-bold" id="calc-ratio-label">88% Praca na boisku i z młodzieżą</span>
+</div>
+<div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden flex">
+<div class="h-full bg-slate-400 transition-all duration-500" id="calc-bar-admin" style="width: 12%;" title="Biurokracja &amp; Rysowanie w PDF"></div>
+<div class="h-full bg-primary transition-all duration-500" id="calc-bar-pitch" style="width: 88%;" title="Praca bezpośrednia z zespołem"></div>
+</div>
+<div class="flex justify-between text-[11px] font-label-sm text-slate-500 pt-0.5">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                        Biurokracja: <strong class="text-slate-900 ml-0.5" id="calc-admin-percent">12%</strong>
+</span>
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                        Boisko: <strong class="text-primary ml-0.5" id="calc-pitch-percent">88%</strong>
+</span>
+</div>
+</div>
+</div>
+<!-- CTA Directing to Contact Form -->
+<a class="w-full py-3.5 px-6 rounded-full bg-primary text-white font-label-lg text-sm sm:text-base font-bold shadow-md hover:bg-green-800 hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 text-center" href="#kontakt">
+<span>Odbierz ofertę skrojoną pod Twój sztab</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- 3 Structured Deployment Packages / Collaboration Cards (Clean White) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+<!-- Package 1: Trener / Asystent -->
+<div class="flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50/50 border border-slate-200 hover:border-slate-300 transition-all shadow-sm group">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-xs font-semibold">
+                    Dla Trenera / Asystenta
+                  </span>
+<span class="material-symbols-outlined text-slate-400 text-[22px] group-hover:text-primary transition-colors">person</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-md text-xl text-slate-900 font-bold">Indywidualny Trener</h3>
+<p class="font-body-sm text-sm text-slate-600 leading-relaxed">
+                    Dla ambitnych szkoleniowców chcących szybciej układać sesje treningowe i budować swój prywatny warsztat szkoleniowy.
+                  </p>
+</div>
+<ul class="flex flex-col gap-2 pt-2 text-sm text-slate-700">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    Dostęp dla 1 trenera
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    Nieograniczone generowanie konspektów
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    Prywatna baza ćwiczeń i modeli gry
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    Eksport do czystego PDF w 1 kliknięcie
+                  </li>
+</ul>
+</div>
+<div class="pt-6 flex flex-col gap-2 border-t border-slate-100 mt-4">
+<span class="font-label-sm text-xs text-slate-500">Wdrożenie online i wsparcie taktyczne</span>
+<a class="w-full py-2.5 px-4 rounded-full bg-slate-100 text-slate-800 hover:text-primary hover:bg-slate-200 transition-all text-center font-label-md text-sm font-bold" href="#kontakt">
+                  Wybierz pakiet trenera
+                </a>
+</div>
+</div>
+<!-- Package 2: Sztab / Pierwszy Zespół (Highlighted) -->
+<div class="flex flex-col justify-between p-6 rounded-xl bg-white border-2 border-primary shadow-md relative group">
+<!-- Popular Badge -->
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-0.5 rounded-full bg-primary text-white font-label-sm text-xs font-extrabold shadow-sm whitespace-nowrap">
+                NAJCZĘŚCIEJ WYBIERANY SZTAB
+              </div>
+<div class="flex flex-col gap-4 pt-1">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-green-50 text-primary font-label-sm text-xs font-bold border border-green-200">
+                    Dla Sztabu / Pierwszy Zespół
+                  </span>
+<span class="material-symbols-outlined text-primary text-[24px]">groups</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-md text-xl text-slate-900 font-bold">Sztab Szkoleniowy</h3>
+<p class="font-body-sm text-sm text-slate-600 leading-relaxed">
+                    Kompletny system współpracy dla sztabu: Trener Główny, asystenci, analityk taktyczny i trener przygotowania motorycznego.
+                  </p>
+</div>
+<ul class="flex flex-col gap-2 pt-2 text-sm text-slate-700">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    Dostęp do 6 użytkowników w sztabie
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    Pełny moduł analizy rywala &amp; stałych fragmentów
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    Symulacje wariantów kadrowych i obciążeń
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    Wspólna baza modelu gry i notatek meczowych
+                  </li>
+</ul>
+</div>
+<div class="pt-6 flex flex-col gap-2 border-t border-slate-100 mt-4">
+<span class="font-label-sm text-xs text-primary font-semibold">Pełne wdrożenie modelu gry sztabu w cenie</span>
+<a class="w-full py-2.5 px-4 rounded-full bg-primary text-white hover:bg-green-800 hover:shadow-sm hover:scale-[1.01] transition-all text-center font-label-md text-sm font-bold" href="#kontakt">
+                  Umów demo sztabowe
+                </a>
+</div>
+</div>
+<!-- Package 3: Akademia i Kluby -->
+<div class="flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50/50 border border-slate-200 hover:border-slate-300 transition-all shadow-sm group">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-xs font-semibold">
+                    Dla Akademii &amp; Klubów
+                  </span>
+<span class="material-symbols-outlined text-slate-400 text-[22px] group-hover:text-primary transition-colors">domain</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-md text-xl text-slate-900 font-bold">Akademia &amp; Klub</h3>
+<p class="font-body-sm text-sm text-slate-600 leading-relaxed">
+                    Dla dyrektorów sportowych i koordynatorów. Ujednolicenie metodologii i periodyzacji w rocznikach od skrzata po seniorów.
+                  </p>
+</div>
+<ul class="flex flex-col gap-2 pt-2 text-sm text-slate-700">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    Nielimitowana liczba trenerów i roczników
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    Centralny panel Dyrektora Szkolenia
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    Raporty kartotek rozwoju piłkarzy 360°
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    Dedykowany serwer i ochrona danych RODO/NDA
+                  </li>
+</ul>
+</div>
+<div class="pt-6 flex flex-col gap-2 border-t border-slate-100 mt-4">
+<span class="font-label-sm text-xs text-slate-500">Dedykowany doradca taktyczny klubu</span>
+<a class="w-full py-2.5 px-4 rounded-full bg-slate-100 text-slate-800 hover:text-primary hover:bg-slate-200 transition-all text-center font-label-md text-sm font-bold" href="#kontakt">
+                  Porozmawiaj o licencji klubu
+                </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION: KONTAKT (Lead Capture Form - Light Theme) -->
+<!-- ========================================================================= -->
+<section class="w-full py-16 lg:py-20 relative bg-white" id="kontakt">
+<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Contact Intro -->
+<div class="lg:col-span-5 flex flex-col gap-5">
+<div class="w-12 h-1 rounded-full bg-primary shadow-xs"></div>
+<h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">
+                Kontakt
+              </h2>
+<p class="font-body-lg text-base sm:text-lg text-slate-600 leading-relaxed">
+                Masz pytania lub chcesz porozmawiać o Second Coach? Napisz do nas – odezwiemy się, aby omówić szczegóły i przeprowadzić demonstrację w Twoim sztabie.
+              </p>
+<div class="flex flex-col gap-3 pt-2 font-body-md text-sm">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
+<span class="material-symbols-outlined text-primary text-[22px]">mail</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-xs text-slate-500">Bezpośredni e-mail</span>
+<span class="text-slate-900 font-semibold">kontakt@secondcoach.pl</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
+<span class="material-symbols-outlined text-primary text-[22px]">call</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-xs text-slate-500">Infolinia sztabów</span>
+<span class="text-slate-900 font-semibold">+48 22 104 20 44</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
+<span class="material-symbols-outlined text-primary text-[22px]">sports_soccer</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-xs text-slate-500">Konsultacje taktyczne</span>
+<span class="text-slate-900 font-semibold">Warszawa / Football Lab • Dostępność online</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Contact Form Box -->
+<div class="lg:col-span-7 rounded-2xl bg-slate-50 p-6 sm:p-10 shadow-sm relative border border-slate-200">
+<form class="flex flex-col gap-5" id="second-coach-lead-form" onsubmit="event.preventDefault(); document.getElementById('form-feedback').classList.remove('hidden'); this.reset();">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-name">Imię i nazwisko</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 font-body-md text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all border border-slate-300" id="coach-name" placeholder="np. Trener Michał Kowalski" required="" type="text"/>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-email">Adres e-mail</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 font-body-md text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all border border-slate-300" id="coach-email" placeholder="twoj-klub@domena.pl" required="" type="email"/>
+</div>
+</div>
+<!-- Role -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-role">Rola w klubie / Kategoria</label>
+<select class="w-full px-4 py-2.5 rounded-lg bg-white text-slate-900 font-body-md text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all border border-slate-300" id="coach-role">
+<option value="first-team">Pierwszy Zespół (Seniorzy Pro / Pół-pro)</option>
+<option value="academy">Akademia Piłkarska / Koordynator</option>
+<option value="individual">Trener Indywidualny / Przygotowanie Motoryczne</option>
+<option value="director">Dyrektor Sportowy / Dział Analiz</option>
+</select>
+</div>
+<!-- Message -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-message">Wiadomość</label>
+<textarea class="w-full px-4 py-2.5 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 font-body-md text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all resize-y border border-slate-300" id="coach-message" placeholder="Napisz, czego potrzebujesz: np. demonstracja dla sztabu, integracja modelu gry, analiza rywala..." required="" rows="4"></textarea>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-3.5 px-6 rounded-full bg-primary text-white font-label-lg text-sm sm:text-base font-bold shadow-md hover:bg-green-800 hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer" type="submit">
+<span>Wyślij wiadomość</span>
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+<!-- Feedback Notification -->
+<div class="hidden p-3 rounded-lg bg-green-50 text-green-900 border border-green-200 font-body-sm text-sm flex items-center gap-2" id="form-feedback">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span>Dziękujemy za kontakt! Konsultant taktyczny Second Coach odezwie się do 24 godzin.</span>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- ========================================================================= -->
+<!-- FOOTER (Light Theme #f8fafc) -->
+<!-- ========================================================================= -->
+<footer class="w-full bg-slate-50 border-t border-slate-200 text-slate-600">
+<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 pt-14 pb-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-200">
+<!-- Logo & Mission -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<div class="flex items-center gap-2.5">
+<div class="flex items-center justify-center w-8 h-8 rounded-lg bg-green-50 border border-green-200 text-primary">
+<span class="material-symbols-outlined text-[18px]">sports_soccer</span>
+</div>
+<span class="font-headline-sm text-lg text-slate-900 font-extrabold tracking-tight">Second Coach</span>
+</div>
+<p class="font-body-md text-sm text-slate-600 max-w-sm leading-relaxed">
+            Autonomiczna inteligencja taktyczna wspierająca sztaby szkoleniowe, trenerów oraz dyrektorów sportowych w analizie meczowej, modelowaniu sesji i podejmowaniu decyzji pod presją meczową.
+          </p>
+<div class="flex items-center gap-2 pt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-primary font-label-sm text-xs font-semibold border border-slate-200">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+              TACTICAL SYSTEM 4.0
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-600 font-label-sm text-xs font-semibold border border-slate-200">
+              PRO COACH PROTOCOL
+            </span>
+</div>
+</div>
+<!-- Links col 1 -->
+<div class="flex flex-col gap-3">
+<h4 class="font-label-lg text-xs font-bold text-slate-900 uppercase tracking-wider">Nawigacja</h4>
+<ul class="flex flex-col gap-2 font-body-sm text-sm">
+<li class="hover:text-primary transition-colors cursor-pointer">Korzyści trenerskie</li>
+<li class="hover:text-primary transition-colors cursor-pointer">Jak działa algorytm</li>
+<li class="hover:text-primary transition-colors cursor-pointer">Możliwości i moduły</li>
+<li class="hover:text-primary transition-colors cursor-pointer">Cennik licencji</li>
+<li class="hover:text-primary transition-colors cursor-pointer">Baza wiedzy &amp; Konspekty</li>
+</ul>
+</div>
+<!-- Links col 2 -->
+<div class="flex flex-col gap-3">
+<h4 class="font-label-lg text-xs font-bold text-slate-900 uppercase tracking-wider">Instruktaż &amp; Prawo</h4>
+<ul class="flex flex-col gap-2 font-body-sm text-sm">
+<li class="hover:text-primary transition-colors cursor-pointer">Polityka prywatności</li>
+<li class="hover:text-primary transition-colors cursor-pointer">Regulamin platformy</li>
+<li class="hover:text-primary transition-colors cursor-pointer">Standardy bezpieczeństwa danych</li>
+<li class="hover:text-primary transition-colors cursor-pointer">Zarządzanie licencjami klubu</li>
+<li class="hover:text-primary transition-colors cursor-pointer">Wdrożenia akademii</li>
+</ul>
+</div>
+<!-- Links col 3 -->
+<div class="flex flex-col gap-3">
+<h4 class="font-label-lg text-xs font-bold text-slate-900 uppercase tracking-wider">Centrum Kontaktu</h4>
+<div class="flex flex-col gap-2 font-body-sm text-sm">
+<div class="flex items-center gap-2 text-slate-800">
+<span class="material-symbols-outlined text-[16px] text-primary">mail</span>
+<span>kontakt@secondcoach.pl</span>
+</div>
+<div class="flex items-center gap-2 text-slate-800">
+<span class="material-symbols-outlined text-[16px] text-primary">call</span>
+<span>+48 22 104 20 44</span>
+</div>
+<div class="flex items-center gap-2 text-slate-600">
+<span class="material-symbols-outlined text-[16px] text-slate-400">location_on</span>
+<span>Warszawa / Football Lab</span>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2">
+<div class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:text-primary hover:border-primary transition-colors cursor-pointer shadow-2xs">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:text-primary hover:border-primary transition-colors cursor-pointer shadow-2xs">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:text-primary hover:border-primary transition-colors cursor-pointer shadow-2xs">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 font-label-sm text-xs text-slate-500">
+<div class="flex items-center gap-2">
+<span>© 2025 Second Coach - Player's Code. Wszelkie prawa zastrzeżone.</span>
+</div>
+<div class="flex items-center gap-4">
+<span>PITCH CODE PROTOCOL</span>
+<span>•</span>
+<span>UEFA PRO COMPLIANT</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- ========================================================================= -->
+<!-- INTERACTIVE SCRIPTS: TACTICAL PITCH SIMULATION & STAFF CALCULATOR -->
+<!-- ========================================================================= -->
+<script>
+    // Tactical Pitch Phase Switcher
+    const TACTICAL_PHASES = {
+      attack: {
+        label: "TRYB: BUDOWANIE ATAKU (OTWARCIE)",
+        statusText: "Układ w ataku: 1-4-3-3 (szerokie rozciągnięcie)",
+        nodes: {
+          "radar-node-8": { top: "28%", left: "32%", text: "Strefa 14" },
+          "radar-node-6": { top: "62%", left: "30%", text: "Asekuracja" },
+          "radar-node-10": { top: "20%", left: "62%", text: "Rozegranie" },
+          "radar-node-9": { top: "35%", right: "24%", text: "Pressing Rywala" }
+        },
+        line1: "M 120 180 C 190 120, 240 140, 310 100",
+        line2: "M 310 100 L 460 70"
+      },
+      defense: {
+        label: "TRYB: FAZA OBRONY (WYSOKI PRESSING)",
+        statusText: "Układ w obronie: Zwarty blok 1-4-4-2, linia +35m",
+        nodes: {
+          "radar-node-8": { top: "42%", left: "48%", text: "Doskok pressingowy" },
+          "radar-node-6": { top: "54%", left: "38%", text: "Zabezpieczenie środka" },
+          "radar-node-10": { top: "40%", left: "65%", text: "Zamknięcie korytarza" },
+          "radar-node-9": { top: "44%", right: "38%", text: "Stoper rywala (cel)" }
+        },
+        line1: "M 220 150 C 270 140, 330 145, 380 140",
+        line2: "M 380 140 L 410 142"
+      },
+      transition: {
+        label: "TRYB: PRZEJŚCIE A -> O (REAKCJA PO STRACIE)",
+        statusText: "Gegenpressing natychmiastowy: reguła 5 sekund",
+        nodes: {
+          "radar-node-8": { top: "34%", left: "45%", text: "Presja na piłkę" },
+          "radar-node-6": { top: "48%", left: "26%", text: "Asekuracja głęboka" },
+          "radar-node-10": { top: "30%", left: "54%", text: "Skrócenie pola" },
+          "radar-node-9": { top: "32%", right: "32%", text: "Posiadacz piłki" }
+        },
+        line1: "M 240 130 C 290 125, 340 135, 370 120",
+        line2: "M 370 120 L 400 115"
+      }
+    };
+
+    function setTacticalPhase(phaseKey) {
+      const phase = TACTICAL_PHASES[phaseKey];
+      if (!phase) return;
+
+      const buttons = ['attack', 'defense', 'transition'];
+      buttons.forEach(k => {
+        const btn = document.getElementById('phase-btn-' + k);
+        if (!btn) return;
+        if (k === phaseKey) {
+          btn.className = "phase-btn px-3 py-1.5 rounded-full text-xs font-label-sm font-bold bg-primary text-white shadow-sm transition-all";
+        } else {
+          btn.className = "phase-btn px-3 py-1.5 rounded-full text-xs font-label-sm font-semibold bg-white text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 transition-all shadow-2xs";
+        }
+      });
+
+      document.getElementById('current-phase-label').textContent = phase.label;
+      document.getElementById('formation-status-text').textContent = phase.statusText;
+
+      Object.keys(phase.nodes).forEach(nodeId => {
+        const el = document.getElementById(nodeId);
+        if (!el) return;
+        const pos = phase.nodes[nodeId];
+        if (pos.top !== undefined) el.style.top = pos.top;
+        if (pos.left !== undefined) el.style.left = pos.left;
+        if (pos.right !== undefined) el.style.right = pos.right;
+        const labelSpan = el.querySelector('span');
+        if (labelSpan && pos.text) labelSpan.textContent = pos.text;
+      });
+
+      const p1 = document.getElementById('radar-pass-line-1');
+      const p2 = document.getElementById('radar-pass-line-2');
+      if (p1 && phase.line1) p1.setAttribute('d', phase.line1);
+      if (p2 && phase.line2) p2.setAttribute('d', phase.line2);
+    }
+
+    const ZONE_DETAILS = {
+      strefa14: {
+        title: "Strefa 14 (Centralny przedpole)",
+        desc: "Kluczowa przestrzeń operacyjna nr 8 i 10. Wyjście spod pressingu kierowane pionowo.",
+        metricLabel: "Zagrożenie xG:",
+        metricVal: "0.42 / akcję"
+      },
+      wing: {
+        title: "Sektor boczny (Korytarz)",
+        desc: "Izolacja 1v1 skrzydłowego z obrońcą. Podwojenie przez bocznego obrońcę w tempie 3.",
+        metricLabel: "Procent dośrodkowań:",
+        metricVal: "68% udanych"
+      },
+      asekuracja: {
+        title: "Strefa asekuracji nr 6",
+        desc: "Pozycja pivotu stabilizująca przejście obronne (Rest Defense) w przypadku kontry.",
+        metricLabel: "Czas reakcji:",
+        metricVal: "1.4 sek"
+      },
+      pressing: {
+        title: "Strefa pressingu rywala",
+        desc: "Wysoki doskok 2 napastników rywala. Wymusza zagranie diagonalne lub do bramkarza.",
+        metricLabel: "Wskaźnik PPDA rywala:",
+        metricVal: "7.8 (b. wysoki)"
+      }
+    };
+
+    function selectZoneInfo(zoneKey) {
+      const info = ZONE_DETAILS[zoneKey];
+      if (!info) return;
+      const box = document.getElementById('tactical-info-box');
+      const title = document.getElementById('tooltip-title');
+      const desc = document.getElementById('tooltip-desc');
+      const metricLabel = document.getElementById('tooltip-metric-label');
+      const metricVal = document.getElementById('tooltip-metric-val');
+
+      if (!box || !title || !desc) return;
+
+      box.classList.add('scale-105');
+      setTimeout(() => box.classList.remove('scale-105'), 180);
+
+      title.textContent = info.title;
+      desc.textContent = info.desc;
+      metricLabel.textContent = info.metricLabel;
+      metricVal.textContent = info.metricVal;
+    }
+
+    // STAFF SAVINGS CALCULATOR LOGIC
+    let currentStaffTier = 'academy';
+
+    const TIER_HOURLY_RATES = {
+      academy: 90,
+      league: 150,
+      pro: 260
+    };
+
+    const TIER_PITCH_EFFICIENCY = {
+      academy: { admin: 18, pitch: 82 },
+      league: { admin: 14, pitch: 86 },
+      pro: { admin: 10, pitch: 90 }
+    };
+
+    function setStaffTier(tier) {
+      currentStaffTier = tier;
+      const pills = document.querySelectorAll('.tier-pill');
+      pills.forEach(pill => {
+        if (pill.getAttribute('data-tier') === tier) {
+          pill.className = "tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-bold bg-primary text-white shadow-xs transition-all text-center";
+        } else {
+          pill.className = "tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-semibold text-slate-600 hover:text-slate-900 transition-all text-center";
+        }
+      });
+      updateStaffCalculator();
+    }
+
+    function updateStaffCalculator() {
+      const coachesInput = document.getElementById('calc-coaches-slider');
+      const sessionsInput = document.getElementById('calc-sessions-slider');
+      const toggleVideo = document.getElementById('toggle-video-analysis');
+      const toggleReports = document.getElementById('toggle-individual-reports');
+
+      if (!coachesInput || !sessionsInput) return;
+
+      const coaches = parseInt(coachesInput.value, 10);
+      const sessions = parseInt(sessionsInput.value, 10);
+      const hasVideo = toggleVideo ? toggleVideo.checked : false;
+      const hasReports = toggleReports ? toggleReports.checked : false;
+
+      document.getElementById('calc-coaches-val').textContent = coaches === 1 ? '1 osoba' : `${coaches} osób`;
+      document.getElementById('calc-sessions-val').textContent = `${sessions} ${sessions >= 5 ? 'jednostek' : 'jednostki'}`;
+
+      const sessionWeeklyHours = sessions * 1.5 * (1 + (coaches - 1) * 0.35);
+      const videoWeeklyHours = hasVideo ? (8 + (coaches * 0.8)) : 0;
+      const reportsWeeklyHours = hasReports ? (4 + (coaches * 0.5)) : 0;
+
+      const totalWeeklyHours = sessionWeeklyHours + videoWeeklyHours + reportsWeeklyHours;
+      const totalMonthlyHours = Math.round(totalWeeklyHours * 4.2);
+      const totalSeasonHours = totalMonthlyHours * 10;
+      const daysSavedInSeason = Math.round(totalSeasonHours / 7);
+
+      const rate = TIER_HOURLY_RATES[currentStaffTier] || 150;
+      const monthlyPln = Math.round(totalMonthlyHours * rate);
+      const formattedPln = monthlyPln.toLocaleString('pl-PL');
+
+      const baseCost = currentStaffTier === 'academy' ? 1200 : (currentStaffTier === 'league' ? 2400 : 3800);
+      const roiVal = Math.round(((monthlyPln - baseCost) / baseCost) * 100);
+
+      document.getElementById('calc-hours-result').textContent = totalMonthlyHours;
+      document.getElementById('calc-season-hours').textContent = `+${totalSeasonHours} roboczogodzin w sezonie`;
+      document.getElementById('calc-pln-result').textContent = formattedPln;
+      document.getElementById('calc-roi-metric').textContent = `Wskaźnik ROI: ~${Math.max(180, roiVal)}% zwrotu`;
+      document.getElementById('calc-days-result').textContent = `+${daysSavedInSeason} pełnych dni roboczych dla sztabu`;
+
+      const tierEff = TIER_PITCH_EFFICIENCY[currentStaffTier] || { admin: 15, pitch: 85 };
+      let adminPercent = tierEff.admin;
+      if (!hasVideo) adminPercent += 4;
+      if (!hasReports) adminPercent += 3;
+      adminPercent = Math.min(28, Math.max(8, adminPercent));
+      const pitchPercent = 100 - adminPercent;
+
+      const barAdmin = document.getElementById('calc-bar-admin');
+      const barPitch = document.getElementById('calc-bar-pitch');
+      const adminLabel = document.getElementById('calc-admin-percent');
+      const pitchLabel = document.getElementById('calc-pitch-percent');
+      const ratioLabel = document.getElementById('calc-ratio-label');
+
+      if (barAdmin && barPitch) {
+        barAdmin.style.width = adminPercent + '%';
+        barPitch.style.width = pitchPercent + '%';
+      }
+      if (adminLabel) adminLabel.textContent = adminPercent + '%';
+      if (pitchLabel) pitchLabel.textContent = pitchPercent + '%';
+      if (ratioLabel) ratioLabel.textContent = `${pitchPercent}% Praca na boisku i z młodzieżą`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStaffCalculator();
+    });
+  </script>
+</body></html>

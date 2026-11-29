@@ -1,0 +1,17 @@
+{
+  "name": "secondcoach-lp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page Second Coach (secondcoach.top)",
+  "scripts": {
+    "build:html": "python3 build.py",
+    "build:css": "tailwindcss -c tailwind.config.js -i in.css -o dist/assets/style.css --minify",
+    "build": "npm run build:html && npm run build:css",
+    "serve": "python3 -m http.server 8080 -d dist"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.10",
+    "tailwindcss": "^3.4.17"
+  }
+}
