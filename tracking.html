@@ -58,7 +58,7 @@
   });
   // --- Widoczność sekcji
   if('IntersectionObserver' in window){
-    var seen = {}, io = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting && !seen[x.target.id]){ seen[x.target.id]=1; track('section_view',{section_id:x.target.id}); } }); },{threshold:0.35});
+    var seen = {}, io = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting && !seen[x.target.id] && (x.intersectionRatio>=0.35 || x.intersectionRect.height>=window.innerHeight*0.45)){ seen[x.target.id]=1; track('section_view',{section_id:x.target.id}); } }); },{threshold:[0.1,0.2,0.35,0.5,0.75,1]});
     document.querySelectorAll('section[id]').forEach(function(sec){ io.observe(sec); });
   }
   // --- Głębokość przewijania

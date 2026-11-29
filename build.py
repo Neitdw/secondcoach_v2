@@ -179,6 +179,21 @@ rep('tracking-tight font-extrabold">SC</span>', 'tracking-tight font-extrabold h
 rep('<span class="font-headline-sm text-lg text-primary tracking-tight font-extrabold">Second Coach</span>', '<span class="font-headline-sm text-lg text-primary tracking-tight font-extrabold whitespace-nowrap">Second Coach</span>')
 rep('px-3.5 sm:px-5 py-2 sm:py-2.5', 'px-3.5 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap')
 
+# ===== CR #2: cele dotykowe, przyciski, martwe klasy, skip link, aria-pressed =====
+s = s.replace('class="phase-btn px-3 py-1.5', 'type="button" class="phase-btn px-3.5 py-2.5')
+s = s.replace('phase-btn px-3 py-1.5', 'phase-btn px-3.5 py-2.5')
+rep("if (!btn) return;", "if (!btn) return;\n        btn.setAttribute('aria-pressed', String(k === phaseKey));", 1)
+s = s.replace(' shadow-2xs', '').replace(' shadow-xs', '')
+rep('px-3.5 sm:px-5 py-2 sm:py-2.5', 'px-3.5 sm:px-5 py-2.5')
+s = s.replace('<li><a class="hover:text-primary transition-colors" href=', '<li><a class="inline-block py-1.5 hover:text-primary transition-colors" href=')
+rep('id="cookie-settings" class="hover:text-primary', 'id="cookie-settings" class="py-1.5 hover:text-primary')
+rep('class="mt-0.5 rounded border-slate-300', 'class="mt-0.5 w-5 h-5 shrink-0 rounded border-slate-300')
+rep('<main class="w-full pt-20', '<main id="main" class="w-full pt-20')
+s, n = re.subn(r'(<body[^>]*>)', lambda m: m.group(1)+'\n<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:bg-white focus:px-4 focus:py-2 focus:rounded focus:shadow-lg">Przejdź do treści</a>', s, count=1); assert n==1, 'body'
+
+for k,v in (('attack','true'),('defense','false'),('transition','false')):
+    rep('id="phase-btn-%s"' % k, 'id="phase-btn-%s" aria-pressed="%s"' % (k, v))
+
 import os, shutil
 os.makedirs('dist', exist_ok=True)
 open('dist/index.html', 'w', encoding='utf8').write(s)

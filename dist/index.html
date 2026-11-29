@@ -96,6 +96,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <style>:focus-visible{outline:2px solid #15803d;outline-offset:2px}</style>
 </head>
 <body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-white">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:bg-white focus:px-4 focus:py-2 focus:rounded focus:shadow-lg">Przejdź do treści</a>
 <!-- ========================================================================= -->
 <!-- HEADER / NAVIGATION (Clean Light Header) -->
 <!-- ========================================================================= -->
@@ -122,7 +123,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <a data-cta="consultation" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-primary hover:bg-white/60 transition-colors text-sm font-medium" data-path="kontakt" href="#kontakt">Kontakt</a>
 </nav>
 <div class="flex items-center gap-3">
-<a data-cta="consultation" class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap rounded-full bg-primary text-white font-label-lg text-sm font-bold shadow-md hover:bg-green-800 hover:shadow-lg hover:scale-[1.02] transition-all" data-path="kontakt" href="#kontakt">
+<a data-cta="consultation" class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2.5 whitespace-nowrap rounded-full bg-primary text-white font-label-lg text-sm font-bold shadow-md hover:bg-green-800 hover:shadow-lg hover:scale-[1.02] transition-all" data-path="kontakt" href="#kontakt">
 <span class="material-symbols-outlined text-[18px] hidden sm:inline-block">chat_bubble</span>
 <span>Umów konsultację</span>
 </a>
@@ -130,7 +131,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 </div>
 </header>
-<main class="w-full pt-20 bg-white min-h-screen">
+<main id="main" class="w-full pt-20 bg-white min-h-screen">
 <div class="flex flex-col w-full text-slate-900">
 <!-- ========================================================================= -->
 <!-- HERO SECTION: Light Theme with Coach Graphic & Tablet HUD -->
@@ -144,7 +145,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 <div class="order-1 relative z-10 w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 py-10 md:py-16">
 <div class="max-w-2xl flex flex-col gap-5">
-<div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white/90 text-primary border border-green-200 backdrop-blur-md shadow-xs">
+<div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white/90 text-primary border border-green-200 backdrop-blur-md">
 <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
 <span class="font-label-sm text-xs uppercase tracking-wider font-semibold">Asystent AI dla trenerów piłkarskich</span>
 </div>
@@ -161,19 +162,19 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
               Wszystkie dane, materiały i analizy w jednym miejscu, aby szybciej planować, decydować i rozwijać zespół.
             </p>
 <div class="grid grid-cols-3 gap-4 py-2 max-w-lg">
-<div class="flex flex-col items-start gap-1 p-2 rounded-lg bg-white/80 border border-slate-200/70 shadow-xs">
+<div class="flex flex-col items-start gap-1 p-2 rounded-lg bg-white/80 border border-slate-200/70">
 <div class="flex items-center gap-1.5 text-primary">
 <span class="material-symbols-outlined text-[24px]">calendar_month</span>
 </div>
 <span class="font-headline-sm text-xs sm:text-sm text-slate-900 font-bold leading-tight">Planowanie treningów</span>
 </div>
-<div class="flex flex-col items-start gap-1 p-2 rounded-lg bg-white/80 border border-slate-200/70 shadow-xs">
+<div class="flex flex-col items-start gap-1 p-2 rounded-lg bg-white/80 border border-slate-200/70">
 <div class="flex items-center gap-1.5 text-primary">
 <span class="material-symbols-outlined text-[24px]">bar_chart</span>
 </div>
 <span class="font-headline-sm text-xs sm:text-sm text-slate-900 font-bold leading-tight">Analiza rywala</span>
 </div>
-<div class="flex flex-col items-start gap-1 p-2 rounded-lg bg-white/80 border border-slate-200/70 shadow-xs">
+<div class="flex flex-col items-start gap-1 p-2 rounded-lg bg-white/80 border border-slate-200/70">
 <div class="flex items-center gap-1.5 text-primary">
 <span class="material-symbols-outlined text-[24px]">groups</span>
 </div>
@@ -185,7 +186,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <span>Umów konsultację</span>
 <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
 </a>
-<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/90 border border-slate-300 text-slate-800 hover:text-primary hover:border-green-400 backdrop-blur-md transition-all font-label-lg text-sm sm:text-base font-semibold shadow-xs hover:scale-[1.02]" href="#mozliwosci">
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/90 border border-slate-300 text-slate-800 hover:text-primary hover:border-green-400 backdrop-blur-md transition-all font-label-lg text-sm sm:text-base font-semibold hover:scale-[1.02]" href="#mozliwosci">
 <span class="material-symbols-outlined text-[20px] text-primary">play_circle</span>
 <span>Krótki podgląd</span>
 </a>
@@ -210,7 +211,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex flex-col gap-12">
 <!-- Section Header -->
 <div class="flex flex-col gap-2 max-w-2xl">
-<div class="w-12 h-1 rounded-full bg-primary shadow-xs"></div>
+<div class="w-12 h-1 rounded-full bg-primary"></div>
 <h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">
               Co możesz zrobić z <span class="text-primary">Second Coach?</span>
 </h2>
@@ -223,7 +224,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <!-- Feature 1 -->
 <div class="group relative flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50 transition-all hover:scale-[1.01] shadow-sm hover:shadow-md border border-slate-200 hover:border-green-300">
 <div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shadow-xs">
+<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
 <span class="material-symbols-outlined text-[26px]">edit_calendar</span>
 </div>
 <div class="flex flex-col gap-2">
@@ -243,7 +244,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <!-- Feature 2 -->
 <div class="group relative flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50 transition-all hover:scale-[1.01] shadow-sm hover:shadow-md border border-slate-200 hover:border-green-300">
 <div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shadow-xs">
+<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
 <span class="material-symbols-outlined text-[26px]">insights</span>
 </div>
 <div class="flex flex-col gap-2">
@@ -263,7 +264,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <!-- Feature 3 -->
 <div class="group relative flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50 transition-all hover:scale-[1.01] shadow-sm hover:shadow-md border border-slate-200 hover:border-green-300">
 <div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shadow-xs">
+<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
 <span class="material-symbols-outlined text-[26px]">person_check</span>
 </div>
 <div class="flex flex-col gap-2">
@@ -283,7 +284,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <!-- Feature 4 -->
 <div class="group relative flex flex-col justify-between p-6 rounded-xl bg-white hover:bg-slate-50 transition-all hover:scale-[1.01] shadow-sm hover:shadow-md border border-slate-200 hover:border-green-300">
 <div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shadow-xs">
+<div class="w-12 h-12 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
 <span class="material-symbols-outlined text-[26px]">groups_3</span>
 </div>
 <div class="flex flex-col gap-2">
@@ -318,13 +319,13 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="flex flex-col gap-2 pt-2">
 <span class="font-label-sm text-xs text-slate-500 uppercase tracking-wider font-semibold">Wybierz fazę gry do symulacji:</span>
 <div class="flex flex-wrap gap-2">
-<button class="phase-btn px-3 py-1.5 rounded-full text-xs font-label-sm font-bold bg-primary text-white shadow-sm transition-all" id="phase-btn-attack" onclick="setTacticalPhase('attack')">
+<button type="button" class="phase-btn px-3.5 py-2.5 rounded-full text-xs font-label-sm font-bold bg-primary text-white shadow-sm transition-all" id="phase-btn-attack" aria-pressed="true" onclick="setTacticalPhase('attack')">
                       Faza ataku (Budowanie)
                     </button>
-<button class="phase-btn px-3 py-1.5 rounded-full text-xs font-label-sm font-semibold bg-white text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 transition-all shadow-2xs" id="phase-btn-defense" onclick="setTacticalPhase('defense')">
+<button type="button" class="phase-btn px-3.5 py-2.5 rounded-full text-xs font-label-sm font-semibold bg-white text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 transition-all" id="phase-btn-defense" aria-pressed="false" onclick="setTacticalPhase('defense')">
                       Faza obrony (Wysoki pressing)
                     </button>
-<button class="phase-btn px-3 py-1.5 rounded-full text-xs font-label-sm font-semibold bg-white text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 transition-all shadow-2xs" id="phase-btn-transition" onclick="setTacticalPhase('transition')">
+<button type="button" class="phase-btn px-3.5 py-2.5 rounded-full text-xs font-label-sm font-semibold bg-white text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 transition-all" id="phase-btn-transition" aria-pressed="false" onclick="setTacticalPhase('transition')">
                       Przejście A → O
                     </button>
 </div>
@@ -426,7 +427,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex flex-col gap-12">
 <!-- Section Header -->
 <div class="flex flex-col gap-2 items-center text-center max-w-2xl mx-auto">
-<div class="w-12 h-1 rounded-full bg-primary shadow-xs"></div>
+<div class="w-12 h-1 rounded-full bg-primary"></div>
 <h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">
               Jak działa <span class="text-primary">Second Coach?</span>
 </h2>
@@ -527,7 +528,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-slate-50 overflow-hidden shadow-sm border border-slate-200">
 <!-- Left: Editorial Content -->
 <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col gap-5">
-<div class="w-12 h-1 rounded-full bg-primary shadow-xs"></div>
+<div class="w-12 h-1 rounded-full bg-primary"></div>
 <h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">
                 O <span class="text-primary">Second Coach</span>
 </h2>
@@ -538,19 +539,19 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
                 Wspiera Cię w codziennej pracy – od planowania treningów, przez wnikliwą analizę rywali, po ocenę zawodników i decyzje kadrowe. Nie zastępuje trenera – daje mu do ręki zaawansowany sztab analityczny dostępny 24/7 na telefonie, tablecie i laptopie.
               </p>
 <div class="grid grid-cols-2 gap-3 pt-2">
-<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200">
 <span class="material-symbols-outlined text-primary text-[20px]">database</span>
 <span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">Baza materiałów sztabu</span>
 </div>
-<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200">
 <span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
 <span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">Dostęp 24/7</span>
 </div>
-<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200">
 <span class="material-symbols-outlined text-primary text-[20px]">devices</span>
 <span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">iPad · Laptop · Smartfon</span>
 </div>
-<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-slate-200">
 <span class="material-symbols-outlined text-primary text-[20px]">sync</span>
 <span class="font-body-sm text-xs sm:text-sm font-semibold text-slate-800">Synchronizacja sztabu</span>
 </div>
@@ -586,7 +587,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 flex flex-col gap-12">
 <!-- Section Heading -->
 <div class="flex flex-col gap-2 max-w-3xl">
-<div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white text-primary border border-green-200 shadow-2xs">
+<div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white text-primary border border-green-200">
 <span class="material-symbols-outlined text-[16px]">calculate</span>
 <span class="font-label-sm text-xs font-bold uppercase tracking-wider">Orientacyjne wyliczenie</span>
 </div>
@@ -650,7 +651,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
                     Poziom rozgrywkowy / Profil zespołu:
                   </span>
 <div class="grid grid-cols-3 gap-2 p-1.5 rounded-lg bg-slate-100 border border-slate-200" id="calc-tier-selector">
-<button class="tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-bold bg-primary text-white shadow-xs transition-all text-center" data-tier="academy" onclick="setStaffTier('academy')" type="button">
+<button class="tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-bold bg-primary text-white transition-all text-center" data-tier="academy" onclick="setStaffTier('academy')" type="button">
                       Akademia / CLJ
                     </button>
 <button class="tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-semibold text-slate-600 hover:text-slate-900 transition-all text-center" data-tier="league" onclick="setStaffTier('league')" type="button">
@@ -698,7 +699,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 <!-- Metrics Row -->
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4">
-<div class="flex flex-col gap-1 p-4 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<div class="flex flex-col gap-1 p-4 rounded-lg bg-white border border-slate-200">
 <span class="text-xs font-label-sm text-slate-500 uppercase font-semibold">Odzyskany czas sztabu</span>
 <div class="flex items-baseline gap-1.5">
 <span class="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight font-headline-xl" id="calc-hours-result">240</span>
@@ -706,7 +707,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 <span class="text-[11px] text-slate-600 font-label-sm font-medium" id="calc-season-hours">+2 400 roboczogodzin w sezonie</span>
 </div>
-<div class="flex flex-col gap-1 p-4 rounded-lg bg-white border border-slate-200 shadow-2xs">
+<div class="flex flex-col gap-1 p-4 rounded-lg bg-white border border-slate-200">
 <span class="text-xs font-label-sm text-slate-500 uppercase font-semibold">Ekwiwalent wartości pracy</span>
 <div class="flex items-baseline gap-1.5">
 <span class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-headline-xl" id="calc-pln-result">36 000</span>
@@ -716,7 +717,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 </div>
 <!-- Context Pill -->
-<div class="p-3 rounded-lg bg-white border border-slate-200 flex items-center gap-3 mb-4 shadow-2xs">
+<div class="p-3 rounded-lg bg-white border border-slate-200 flex items-center gap-3 mb-4">
 <div class="w-9 h-9 rounded-full bg-green-50 flex items-center justify-center text-primary shrink-0 border border-green-200">
 <span class="material-symbols-outlined text-[20px]">calendar_today</span>
 </div>
@@ -900,7 +901,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 <!-- Contact Intro -->
 <div class="lg:col-span-5 flex flex-col gap-5">
-<div class="w-12 h-1 rounded-full bg-primary shadow-xs"></div>
+<div class="w-12 h-1 rounded-full bg-primary"></div>
 <h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">Umów konsultację</h2>
 <p class="font-body-lg text-base sm:text-lg text-slate-600 leading-relaxed">
                 Masz pytania lub chcesz porozmawiać o Second Coach? Napisz do nas – odezwiemy się, aby omówić szczegóły i przeprowadzić demonstrację w Twoim sztabie.
@@ -957,7 +958,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 </div>
 <!-- Submit Button -->
 <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer">
-<input type="checkbox" name="consent" id="coach-consent" required class="mt-0.5 rounded border-slate-300 text-primary focus:ring-primary/40"/>
+<input type="checkbox" name="consent" id="coach-consent" required class="mt-0.5 w-5 h-5 shrink-0 rounded border-slate-300 text-primary focus:ring-primary/40"/>
 <span>Zgadzam się na kontakt w sprawie Second Coach. Administratorem danych jest Player's Code. Szczegóły w <a href="privacy.html" class="underline text-primary" target="_blank" rel="noopener">polityce prywatności</a>.</span>
 </label>
 <p id="form-error" class="hidden p-3 rounded-lg bg-red-50 text-red-800 border border-red-200 text-sm" role="alert"></p>
@@ -1000,10 +1001,10 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="flex flex-col gap-3">
 <h3 class="font-label-lg text-xs font-bold text-slate-900 uppercase tracking-wider">Nawigacja</h3>
 <ul class="flex flex-col gap-2 font-body-sm text-sm">
-<li><a class="hover:text-primary transition-colors" href="#mozliwosci">Korzyści trenerskie</a></li>
-<li><a class="hover:text-primary transition-colors" href="#jak-dziala">Jak działa algorytm</a></li>
-<li><a class="hover:text-primary transition-colors" href="#mozliwosci">Możliwości i moduły</a></li>
-<li><a class="hover:text-primary transition-colors" href="#cennik">Cennik licencji</a></li>
+<li><a class="inline-block py-1.5 hover:text-primary transition-colors" href="#mozliwosci">Korzyści trenerskie</a></li>
+<li><a class="inline-block py-1.5 hover:text-primary transition-colors" href="#jak-dziala">Jak działa algorytm</a></li>
+<li><a class="inline-block py-1.5 hover:text-primary transition-colors" href="#mozliwosci">Możliwości i moduły</a></li>
+<li><a class="inline-block py-1.5 hover:text-primary transition-colors" href="#cennik">Cennik licencji</a></li>
 
 </ul>
 </div>
@@ -1011,8 +1012,8 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
 <div class="flex flex-col gap-3">
 <h3 class="font-label-lg text-xs font-bold text-slate-900 uppercase tracking-wider">Instruktaż &amp; Prawo</h3>
 <ul class="flex flex-col gap-2 font-body-sm text-sm">
-<li><a class="hover:text-primary transition-colors" href="privacy.html">Polityka prywatności</a></li>
-<li><button type="button" id="cookie-settings" class="hover:text-primary transition-colors underline-offset-2 hover:underline">Ustawienia cookies</button></li>
+<li><a class="inline-block py-1.5 hover:text-primary transition-colors" href="privacy.html">Polityka prywatności</a></li>
+<li><button type="button" id="cookie-settings" class="py-1.5 hover:text-primary transition-colors underline-offset-2 hover:underline">Ustawienia cookies</button></li>
 
 
 
@@ -1096,10 +1097,11 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
       buttons.forEach(k => {
         const btn = document.getElementById('phase-btn-' + k);
         if (!btn) return;
+        btn.setAttribute('aria-pressed', String(k === phaseKey));
         if (k === phaseKey) {
-          btn.className = "phase-btn px-3 py-1.5 rounded-full text-xs font-label-sm font-bold bg-primary text-white shadow-sm transition-all";
+          btn.className = "phase-btn px-3.5 py-2.5 rounded-full text-xs font-label-sm font-bold bg-primary text-white shadow-sm transition-all";
         } else {
-          btn.className = "phase-btn px-3 py-1.5 rounded-full text-xs font-label-sm font-semibold bg-white text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 transition-all shadow-2xs";
+          btn.className = "phase-btn px-3.5 py-2.5 rounded-full text-xs font-label-sm font-semibold bg-white text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 transition-all";
         }
       });
 
@@ -1190,7 +1192,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
       const pills = document.querySelectorAll('.tier-pill');
       pills.forEach(pill => {
         if (pill.getAttribute('data-tier') === tier) {
-          pill.className = "tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-bold bg-primary text-white shadow-xs transition-all text-center";
+          pill.className = "tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-bold bg-primary text-white transition-all text-center";
         } else {
           pill.className = "tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-semibold text-slate-600 hover:text-slate-900 transition-all text-center";
         }
@@ -1319,7 +1321,7 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
   });
   // --- Widoczność sekcji
   if('IntersectionObserver' in window){
-    var seen = {}, io = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting && !seen[x.target.id]){ seen[x.target.id]=1; track('section_view',{section_id:x.target.id}); } }); },{threshold:0.35});
+    var seen = {}, io = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting && !seen[x.target.id] && (x.intersectionRatio>=0.35 || x.intersectionRect.height>=window.innerHeight*0.45)){ seen[x.target.id]=1; track('section_view',{section_id:x.target.id}); } }); },{threshold:[0.1,0.2,0.35,0.5,0.75,1]});
     document.querySelectorAll('section[id]').forEach(function(sec){ io.observe(sec); });
   }
   // --- Głębokość przewijania
