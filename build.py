@@ -63,6 +63,10 @@ rep('Warszawa / Football Lab', 'Konsultacje online')
 rep('© 2025', '© 2026')
 rep('<li class="hover:text-primary transition-colors cursor-pointer">Polityka prywatności</li>', '<li><a class="hover:text-primary transition-colors" href="privacy.html">Polityka prywatności</a></li>')
 
+# 5b. sekcja Second Brain (src/second-brain.html) przed #mozliwosci
+sb = open('src/second-brain.html', encoding='utf8').read()
+rep('<section class="w-full py-16 lg:py-20 relative bg-white" id="mozliwosci">', sb + '\n<section class="w-full py-16 lg:py-20 relative bg-white" id="mozliwosci">')
+
 # 6. CTA tracking attributes: all in-page links to #kontakt and pricing buttons
 s = re.sub(r'<a ([^>]*href="#kontakt"[^>]*)>', r'<a data-cta="consultation" \1>', s)
 
