@@ -32,3 +32,7 @@ Każda zmiana to osobny branch (`feature/...`, `fix/...`, `content/...`), zrobio
 ## Formularz kontaktowy
 Zgłoszenie zapisuje się w Supabase (`leads`) i jest wysyłane e-mailem przez `public/contact.php`
 (odbiorca ustawiony w stałej `TO_EMAIL` w tym pliku).
+
+
+## Cache CSS
+`npm run build` dopisuje hash do `style.css?v=...` (`version_css.py`), a `.htaccess` ma dla html/js/css `no-cache`. Dzieki temu po zmianie wygladu przegladarki pobieraja nowy CSS.
