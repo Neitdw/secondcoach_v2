@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  .sb-folder { @apply flex items-start gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 transition-all duration-300; }
+  .sb-folder > .material-symbols-outlined { @apply text-slate-400 text-[22px] transition-colors; }
+  .sb-folder b { @apply block text-[13px] leading-tight text-on-surface; }
+  .sb-folder small { @apply block text-[11px] leading-snug text-slate-500 mt-0.5; }
+  .sb-folder.sb-on { @apply border-primary bg-emerald-50 shadow-md shadow-emerald-700/10 -translate-y-0.5; }
+  .sb-folder.sb-on > .material-symbols-outlined { @apply text-primary; }
+  .sb-tab { @apply rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition-colors hover:border-primary hover:text-primary; }
+  .sb-tab[aria-selected="true"] { @apply bg-primary border-primary text-white hover:text-white; }
+}
