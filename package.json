@@ -6,7 +6,8 @@
   "scripts": {
     "build:html": "python3 build.py",
     "build:css": "tailwindcss -c tailwind.config.js -i in.css -o dist/assets/style.css --minify",
-    "build": "npm run build:html && npm run build:css",
+    "build:ver": "python3 version_css.py",
+    "build": "npm run build:html && npm run build:css && npm run build:ver",
     "serve": "python3 -m http.server 8080 -d dist"
   },
   "devDependencies": {
