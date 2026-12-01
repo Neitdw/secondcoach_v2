@@ -1369,8 +1369,16 @@ try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','u
       var n=function(k){ return (data[k]||'').toString().trim()||null; };
       return {name:n('name'),email:n('email'),message:n('message'),plan:n('role'),consent:!!data.consent,utm_source:n('utm_source'),utm_medium:n('utm_medium'),utm_campaign:n('utm_campaign'),utm_content:n('utm_content'),referrer:(document.referrer||'').slice(0,500)||null,page_url:(n('page_url')||'').slice(0,500)||null};
     }
+    function notify(){
+      // Kopia na e-mail (contact.php). Błąd nie blokuje zgłoszenia zapisanego w bazie.
+      return fetch('contact.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){ return r.ok; }).catch(function(){ return false; });
+    }
     if(sbOk){
-      sbInsert('leads', lead()).then(success).catch(function(){ fail('Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na '+cfg.CONTACT_EMAIL+'.'); });
+      var saved = sbInsert('leads', lead()).then(function(){ return true; }).catch(function(){ return false; });
+      Promise.all([saved, notify()]).then(function(res){
+        if(res[0] || res[1]) success(); else fail('Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na '+cfg.CONTACT_EMAIL+'.');
+      });
     } else if(cfg.FORM_ENDPOINT){
       fetch(cfg.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
         .then(function(r){ if(r.ok) success(); else fail('Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na '+cfg.CONTACT_EMAIL+'.'); })
