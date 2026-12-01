@@ -1,4 +1,4 @@
-# Second Coach – landing page (secondcoach.top)
+# Second Coach – landing page (secondcoach.pl)
 
 Sprzedażowy landing page asystenta AI dla trenerów piłkarskich (Player's Code).
 Projekt wizualny: Stitch („Second Coach Design System”), tylko jasne widoki desktop i mobile.

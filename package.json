@@ -2,7 +2,7 @@
   "name": "secondcoach-lp",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing page Second Coach (secondcoach.top)",
+  "description": "Landing page Second Coach (secondcoach.pl)",
   "scripts": {
     "build:html": "python3 build.py",
     "build:css": "tailwindcss -c tailwind.config.js -i in.css -o dist/assets/style.css --minify",

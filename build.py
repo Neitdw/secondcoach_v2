@@ -20,11 +20,11 @@ sub1(r'<meta content="web_standard" name="shell-type"/>', '')
 # 2. head: title, meta
 sub1(r'<title>.*?</title>', '''<title>Second Coach – asystent AI dla trenerów piłkarskich | Player's Code</title>
 <meta name="description" content="Second Coach to asystent trenerski, który łączy Twoją wiedzę, materiały i kontekst zespołu: planowanie treningów, analiza rywala i rozwój zawodników. Umów konsultację."/>
-<link rel="canonical" href="https://secondcoach.top/"/>
+<link rel="canonical" href="https://secondcoach.pl/"/>
 <meta property="og:type" content="website"/><meta property="og:locale" content="pl_PL"/>
 <meta property="og:title" content="Second Coach – Twój drugi trener"/>
 <meta property="og:description" content="Planowanie treningów, analiza rywala i rozwój zawodników w jednym miejscu. Umów konsultację."/>
-<meta property="og:url" content="https://secondcoach.top/"/><meta property="og:image" content="https://secondcoach.top/assets/hero.jpg"/>
+<meta property="og:url" content="https://secondcoach.pl/"/><meta property="og:image" content="https://secondcoach.pl/assets/hero.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315803d'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'%3ESC%3C/text%3E%3C/svg%3E"/>
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high"/>
@@ -57,7 +57,7 @@ rep('id="form-feedback"', 'id="form-feedback" role="status"')
 # 5. fake contact data -> config-driven
 s = re.sub(r'<div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">\s*<span class="material-symbols-outlined text-primary text-\[22px\]">call</span>.*?</div>\s*</div>', '', s, count=1, flags=re.S)
 rep('Warszawa / Football Lab • Dostępność online', 'Spotkanie online, w dogodnym dla Ciebie terminie')
-rep('kontakt@secondcoach.pl', 'kontakt@secondcoach.top')
+rep('kontakt@secondcoach.pl', 'kontakt@secondcoach.pl')
 s = re.sub(r'<div class="flex items-center gap-2 text-slate-800">\s*<span class="material-symbols-outlined text-\[16px\] text-primary">call</span>\s*<span>[^<]*</span>\s*</div>', '', s, count=1)
 rep('Warszawa / Football Lab', 'Konsultacje online')
 rep('© 2025', '© 2026')
@@ -117,7 +117,7 @@ PAIRS = [('DOKŁADNOŚĆ FAZY','MODUŁ'),('100% SPÓJNOŚĆ','TRENING'),('CZAS A
  ('Cennik &amp; ROI','Plany')]
 for a,b in PAIRS:
     rep(a, b)
-s = s.replace('kontakt@secondcoach.pl', 'kontakt@secondcoach.top')
+s = s.replace('kontakt@secondcoach.pl', 'kontakt@secondcoach.pl')
 s = re.sub(r'>lock</span>(\s*<span[^>]*>)Szyfrowanie end-to-end', r'>schedule</span>\1Dostęp 24/7', s, count=1); assert 'Dostęp 24/7' in s
 s, n = re.subn(r"\s*const baseCost = [^\n]*\n\s*const roiVal = [^\n]*\n", "\n", s, count=1); assert n==1, 'roi js'
 rep("`Wskaźnik ROI: ~${Math.max(180, roiVal)}% zwrotu`", "`Założona stawka: ${rate} zł/h`")
@@ -165,7 +165,7 @@ rep('text-slate-400 text-[22px] group-hover:text-primary', 'text-slate-600 text-
 rep('text-[16px] text-slate-400">location_on', 'text-[16px] text-slate-600">location_on')
 # H. focus + theme-color + JSON-LD
 rep('</head>', """<meta name="theme-color" content="#15803d"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Player's Code","url":"https://secondcoach.top/","brand":{"@type":"Brand","name":"Second Coach"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Player's Code","url":"https://secondcoach.pl/","brand":{"@type":"Brand","name":"Second Coach"}}</script>
 <style>:focus-visible{outline:2px solid #15803d;outline-offset:2px}</style>
 </head>""")
 # autocomplete w formularzu
