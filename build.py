@@ -33,6 +33,23 @@ sub1(r'<title>.*?</title>', '''<title>Second Coach – asystent AI dla trenerów
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 try{var c=localStorage.getItem('sc_consent');if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+</script>
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s);
+  js.async = true;
+  js.src = u;
+  var f = d.getElementsByTagName(s)[0];
+  f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+var openAIMeasurementConsent = false;
+try { openAIMeasurementConsent = localStorage.getItem('sc_consent') === 'granted'; } catch (e) {}
+oaiq("consent", openAIMeasurementConsent);
+oaiq("init", { pixelId: "PcYpmUYDuT5C6HxdXgT1P2" });
 </script>''')
 
 # 3. images

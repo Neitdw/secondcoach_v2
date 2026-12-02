@@ -1,7 +1,7 @@
 <!-- ===== Baner zgody na cookies + analityka GA4 (Consent Mode v2) ===== -->
 <div id="cookie-banner" class="hidden fixed bottom-0 inset-x-0 z-[60] p-3 sm:p-4" role="dialog" aria-live="polite" aria-label="Zgoda na cookies">
   <div class="max-w-3xl mx-auto bg-white border border-slate-200 rounded-xl shadow-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
-    <p class="text-sm text-slate-700 leading-relaxed flex-1">Używamy cookies analitycznych (Google Analytics), aby sprawdzać, skąd przychodzą odwiedzający i ulepszać stronę. Wyrażasz zgodę? <a class="underline text-primary" href="privacy.html">Polityka prywatności</a></p>
+    <p class="text-sm text-slate-700 leading-relaxed flex-1">Używamy cookies analitycznych (Google Analytics i Pixel pomiarowy OpenAI), aby sprawdzać skuteczność strony i reklam. Wyrażasz zgodę? <a class="underline text-primary" href="privacy.html">Polityka prywatności</a></p>
     <div class="flex gap-2 shrink-0">
       <button id="cookie-reject" type="button" class="px-4 py-2.5 rounded-full border border-slate-300 text-slate-800 text-sm font-semibold hover:bg-slate-50">Odrzucam</button>
       <button id="cookie-accept" type="button" class="px-5 py-2.5 rounded-full bg-primary text-white text-sm font-bold hover:bg-green-800">Akceptuję</button>
@@ -45,6 +45,7 @@
   function setConsent(v){
     try{ localStorage.setItem('sc_consent', v); }catch(e){}
     gtag('consent','update',{analytics_storage: v});
+    if(window.oaiq) oaiq('consent', v === 'granted');
     banner.classList.add('hidden');
     if(v==='granted') loadGA();
   }
@@ -100,7 +101,7 @@
     if(!form.checkValidity()){ form.reportValidity(); return; }
     var data = {}; new FormData(form).forEach(function(v,k){ if(k!=='website') data[k]=v; });
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
-    function success(){ ok.classList.remove('hidden'); form.reset(); restoreHidden(); btn.disabled=false; track('generate_lead',{role:data.role, value:1, currency:'PLN'}); }
+    function success(){ ok.classList.remove('hidden'); form.reset(); restoreHidden(); btn.disabled=false; track('generate_lead',{role:data.role, value:1, currency:'PLN'}); if(window.oaiq) oaiq("measure","lead_created",{type:"customer_action"}); }
     function fail(msg){ err.textContent = msg; err.classList.remove('hidden'); btn.disabled=false; track('form_error'); }
     function lead(){
       var n=function(k){ return (data[k]||'').toString().trim()||null; };
