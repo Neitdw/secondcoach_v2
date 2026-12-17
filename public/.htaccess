@@ -1,5 +1,8 @@
 # Do zweryfikowania po wgraniu na nazwa.pl (wymaga Apache z mod_rewrite/mod_headers)
 RewriteEngine On
+# Kanoniczny host: secondcoach.pl (bez www), zgodnie z canonical i sitemap
+RewriteCond %{HTTP_HOST} ^www\.secondcoach\.pl$ [NC]
+RewriteRule ^ https://secondcoach.pl%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
