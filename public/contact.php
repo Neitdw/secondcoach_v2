@@ -31,6 +31,8 @@ $clean = function ($v, int $max): string {
 $name    = $clean($d['name'] ?? '', 120);
 $email   = $clean($d['email'] ?? '', 200);
 $role    = $clean($d['role'] ?? '', 120);
+$plans   = ['individual' => 'Indywidualny Trener', 'first-team' => 'Sztab Szkoleniowy', 'academy' => 'Akademia i Klub'];
+$plan    = $plans[$d['plan'] ?? ''] ?? 'nie wybrano';
 $message = $clean($d['message'] ?? '', 4000);
 $page    = $clean($d['page_url'] ?? '', 300);
 $utm     = $clean(trim(($d['utm_source'] ?? '') . ' / ' . ($d['utm_medium'] ?? '') . ' / ' . ($d['utm_campaign'] ?? ''), ' /'), 200);
@@ -50,7 +52,7 @@ $hits[] = time();
 
 $subject = '=?UTF-8?B?' . base64_encode('Second Coach: nowe zapytanie od ' . str_replace(["\r", "\n"], ' ', $name)) . '?=';
 $body = "Nowe zapytanie ze strony secondcoach.pl\n\n"
-      . "Imię i nazwisko: $name\nE-mail: $email\nRola: $role\n"
+      . "Imię i nazwisko: $name\nE-mail: $email\nRola: $role\nPlan: $plan\n"
       . "Źródło: " . ($utm !== '' ? $utm : 'bezpośrednie') . "\nStrona: $page\n\n"
       . "Wiadomość:\n$message\n";
 $headers = [

@@ -215,6 +215,209 @@ s, n = re.subn(r'(<body[^>]*>)', lambda m: m.group(1)+'\n<a href="#main" class="
 for k,v in (('attack','true'),('defense','false'),('transition','false')):
     rep('id="phase-btn-%s"' % k, 'id="phase-btn-%s" aria-pressed="%s"' % (k, v))
 
+
+# ===== Poprawki P0/P1 z audytu secondcoach.pl (2026-12-16) =====
+# Bez wymyślonych cen, danych firmy i opinii: plany jako wycena indywidualna.
+
+# scroll-margin pod sticky header (kotwice nie chowają nagłówków, baner cookies jest na dole)
+rep('</head>', '<style>section[id]{scroll-margin-top:96px}</style>\n</head>')
+
+# P0-3: kalkulator ma własne id, kotwica planów ląduje na planach
+rep('id="cennik">', 'id="kalkulator">')
+rep('data-path="cennik" href="#cennik">Plany</a>', 'data-path="plany" href="#plany">Plany</a>')
+rep('<div class="flex flex-col gap-2 max-w-2xl pt-6">',
+    '<div class="flex flex-col gap-2 max-w-2xl pt-6" id="plany">')
+# stare linki #cennik też mają lądować na planach, nie na kalkulatorze
+rep('id="plany">', 'id="plany"><span id="cennik" aria-hidden="true"></span>')
+rep('Wybierz plan dla swojego zespołu.', 'Plany dla Twojego zespołu')
+rep('Dopasujemy zakres do wielkości sztabu. Zapytaj o szczegóły podczas konsultacji.',
+    'Ceny ustalamy indywidualnie, zależnie od wielkości sztabu i zakresu wdrożenia. Napisz, który plan Cię interesuje, a przygotujemy wycenę.')
+
+# P0-2 wariant B: wycena indywidualna przy każdym planie, bez obietnicy cennika
+rep('<span class="font-label-sm text-xs text-slate-500">Wdrożenie online i wsparcie taktyczne</span>',
+    '<span class="font-label-sm text-sm text-slate-900 font-bold">Wycena indywidualna</span>\n<span class="font-label-sm text-xs text-slate-500">Wdrożenie online i wsparcie taktyczne</span>')
+rep('<span class="font-label-sm text-xs text-primary font-semibold">Wdrożenie modelu gry sztabu z naszym wsparciem</span>',
+    '<span class="font-label-sm text-sm text-slate-900 font-bold">Wycena indywidualna</span>\n<span class="font-label-sm text-xs text-primary font-semibold">Wdrożenie modelu gry sztabu z naszym wsparciem</span>')
+rep('<span class="font-label-sm text-xs text-slate-500">Indywidualne wsparcie przy wdrożeniu w klubie</span>',
+    '<span class="font-label-sm text-sm text-slate-900 font-bold">Wycena indywidualna</span>\n<span class="font-label-sm text-xs text-slate-500">Indywidualne wsparcie przy wdrożeniu w klubie</span>')
+rep('>Cennik licencji</a>', '>Plany i wycena</a>')
+s = s.replace('href="#cennik">Plany i wycena</a>', 'href="#plany">Plany i wycena</a>')
+rep('>Jak działa algorytm</a>', '>Jak działa</a>')
+rep('Instruktaż &amp; Prawo', 'Prawo')
+rep('Centrum Kontaktu', 'Kontakt')
+
+# P1-3: uczciwe CTA (nie ma wideo ani kalendarza)
+rep('<span>Krótki podgląd</span>', '<span>Zobacz, jak działa</span>')
+s = s.replace('Umów konsultację', 'Poproś o konsultację')
+rep('Umów demo sztabowe', 'Poproś o demo sztabowe')
+rep('Odbierz ofertę skrojoną pod Twój sztab', 'Poproś o wycenę dla sztabu')
+s, n = re.subn(r'(<a data-cta="consultation" )([^>]*>\s*<span>Poproś o wycenę dla sztabu</span>)',
+               r'\1data-plan="first-team" \2', s, count=1); assert n == 1, 'cta kalkulatora'
+
+# P1-4: klikalny e-mail w kontakcie i stopce
+rep('<span class="text-slate-900 font-semibold">kontakt@secondcoach.pl</span>',
+    '<a class="text-slate-900 font-semibold underline-offset-2 hover:underline" href="mailto:kontakt@secondcoach.pl">kontakt@secondcoach.pl</a>')
+rep('<span>kontakt@secondcoach.pl</span>',
+    '<a class="underline-offset-2 hover:underline" href="mailto:kontakt@secondcoach.pl">kontakt@secondcoach.pl</a>')
+
+# P1-5/P1-6/P2: zakres planów, duplikat, ikony, fair use, twierdzenia, język
+for a, b in [
+    ('NAJCZĘŚCIEJ WYBIERANY SZTAB', 'DLA SZTABÓW'),
+    ('Akademia &amp; Klub', 'Akademia i Klub'),
+    ('Dla Akademii &amp; Klubów', 'Dla Akademii i Klubów'),
+    ('Trener Główny', 'trener główny'),
+    ('Centralny panel Dyrektora Szkolenia', 'Centralny panel dyrektora szkolenia'),
+    ('Nieograniczone generowanie konspektów', 'Generowanie konspektów bez limitu liczby*'),
+    ('Nielimitowana liczba trenerów i roczników', 'Liczba trenerów i roczników bez limitu*'),
+    ('Pełny moduł analizy rywala &amp; stałych fragmentów', 'Moduł analizy rywala i stałych fragmentów'),
+    ('Wsparcie przy wdrożeniu w całej akademii', 'Wspólna metodologia dla roczników'),
+    ('dostępny 24/7 na telefonie', 'dostępny na telefonie'),
+    ('>Dostęp 24/7<', '>Telefon, tablet i laptop<'),
+    ('0.42 / akcję', '0,42 / akcję'),
+    ('metricVal: "0.42 / akcję"', 'metricVal: "0,42 / akcję"'),
+]:
+    rep(a, b)
+s = s.replace('>check_circle</span>', '>check</span>')
+# nota o zakresie modułów i fair use pod kartami planów
+rep('</div>\n</section>\n<!-- ========================================================================= -->\n<!-- SECTION: KONTAKT',
+    '''<p class="text-sm text-slate-600 leading-relaxed max-w-3xl">Zakres planów: plan indywidualny obejmuje konspekty i prywatną bazę; moduł analizy rywala jest w planie Sztab Szkoleniowy; raporty rozwoju 360° są w planie Akademia i Klub. Moduły z kalkulatora (analiza wideo, raporty indywidualne) dobieramy przy wycenie. *Bez limitu liczby w ramach zasad fair use ustalonych w umowie.</p>
+</div>
+</section>
+<!-- FAQ -->
+<section class="w-full py-16 lg:py-20 relative bg-white border-t border-slate-200" id="faq">
+<div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
+<div class="flex flex-col gap-2 max-w-3xl pb-8">
+<h2 class="font-headline-lg text-3xl sm:text-4xl text-slate-900 tracking-tight font-extrabold">Najczęstsze pytania</h2>
+<p class="font-body-lg text-base text-slate-600">Jeśli nie znajdziesz odpowiedzi, napisz na <a class="underline text-primary" href="mailto:kontakt@secondcoach.pl">kontakt@secondcoach.pl</a>. Odpowiadamy w ciągu 1 dnia roboczego.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 max-w-6xl">
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-5"><summary class="font-bold text-slate-900 cursor-pointer">Ile kosztuje Second Coach?</summary><p class="pt-2 text-sm text-slate-600 leading-relaxed">Ceny ustalamy indywidualnie, zależnie od planu, wielkości sztabu i zakresu wdrożenia. Wyślij formularz z wybranym planem, a przygotujemy wycenę.</p></details>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-5"><summary class="font-bold text-slate-900 cursor-pointer">Na jakich materiałach pracuje asystent?</summary><p class="pt-2 text-sm text-slate-600 leading-relaxed">Na materiałach Twojego sztabu: treningach, raportach o rywalach, testach, danych GPS i klipach. Konkretne formaty plików potwierdzamy przy wdrożeniu, na podstawie tego, czym już pracujesz.</p></details>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-5"><summary class="font-bold text-slate-900 cursor-pointer">Co z bezpieczeństwem danych klubu i zawodników?</summary><p class="pt-2 text-sm text-slate-600 leading-relaxed">Materiały sztabu trzymamy w jednym miejscu, a zakres dostępu ustalamy przy wdrożeniu. Szczegóły przetwarzania danych, w tym danych zawodników, ustalamy w umowie przed startem współpracy.</p></details>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-5"><summary class="font-bold text-slate-900 cursor-pointer">Jak wygląda wdrożenie?</summary><p class="pt-2 text-sm text-slate-600 leading-relaxed">Zaczynamy od konsultacji i jednego przypadku na Twoich materiałach. Potem ustalamy zakres planu, wgrywamy bazę wiedzy sztabu i szkolimy użytkowników. Harmonogram ustalamy przy wycenie.</p></details>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-5"><summary class="font-bold text-slate-900 cursor-pointer">Jak działa wsparcie?</summary><p class="pt-2 text-sm text-slate-600 leading-relaxed">Kontakt przez formularz i e-mail kontakt@secondcoach.pl; odpowiadamy w ciągu 1 dnia roboczego. Zakres i godziny wsparcia dla sztabu lub akademii ustalamy w umowie.</p></details>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-5"><summary class="font-bold text-slate-900 cursor-pointer">Czy mogę zrezygnować i zabrać swoje dane?</summary><p class="pt-2 text-sm text-slate-600 leading-relaxed">Warunki wypowiedzenia i eksportu Twoich materiałów ustalamy w umowie przed startem, żeby było jasne, co dzieje się z bazą wiedzy po zakończeniu współpracy.</p></details>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-5"><summary class="font-bold text-slate-900 cursor-pointer">Czy asystent zastępuje trenera?</summary><p class="pt-2 text-sm text-slate-600 leading-relaxed">Nie. Dostajesz propozycję ułożoną z Twoich materiałów wraz ze źródłami, do weryfikacji. Decyzja zawsze należy do trenera, a odpowiedzi AI mogą wymagać korekty, zwłaszcza przy niepełnych danych.</p></details>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION: KONTAKT''')
+
+# P0-5/P0-6: kalkulator — jawna, konserwatywna formuła
+for a, b in [
+    ('Kalkulator Oszczędności <span class="text-primary">Sztabu</span>',
+     'Kalkulator oszczędności <span class="text-primary">sztabu</span>'),
+    ('Sprawdź, ile godzin i budżetu zyskuje Twój klub w skali miesiąca i sezonu dzięki automatyzacji konspektów, analizy wideo i raportów rywala.',
+     'Oszacuj, ile czasu pracy biurowej może odzyskać Twój sztab. Założenia wypisaliśmy pod kalkulatorem, żebyś mógł je zweryfikować.'),
+    ('Parametry Twojego Sztabu', 'Parametry sztabu'),
+    ('LIVE CALCULATOR', 'KALKULATOR'),
+    ('id="calc-coaches-val">8 osób</span>', 'id="calc-coaches-val">5 osób</span>'),
+    ('id="calc-coaches-slider" max="12" min="1" oninput="updateStaffCalculator()" step="1" type="range" value="8"',
+     'id="calc-coaches-slider" max="12" min="1" oninput="updateStaffCalculator()" step="1" type="range" value="5"'),
+    ('id="calc-sessions-val">10 jednostek</span>', 'id="calc-sessions-val">6 jednostek</span>'),
+    ('id="calc-sessions-slider" max="14" min="2" oninput="updateStaffCalculator()" step="1" type="range" value="10"',
+     'id="calc-sessions-slider" max="14" min="2" oninput="updateStaffCalculator()" step="1" type="range" value="6"'),
+    ('14 (Mikrocykl Pro)', '14 (mikrocykl)'),
+    ('Ekstraklasa / PRO', 'Ekstraklasa'),
+    ('feedback dla rodziców', 'informacje zwrotne dla rodziców'),
+    ('WYNIK SZACUNKU EFEKTYWNOŚCI', 'SZACUNEK ORIENTACYJNY'),
+    ('id="calc-hours-result">240</span>', 'id="calc-hours-result">84</span>'),
+    ('>godz. / mc</span>', '>h/mc</span>'),
+    ('id="calc-season-hours">+2 400 roboczogodzin w sezonie</span>',
+     'id="calc-season-hours">840 h w sezonie (10 miesięcy)</span>'),
+    ('Ekwiwalent wartości pracy', 'Szacunkowa wartość odzyskanego czasu'),
+    ('id="calc-pln-result">36 000</span>', 'id="calc-pln-result">7 560</span>'),
+    ('>PLN / mc</span>', '>zł/mc</span>'),
+    ('id="calc-roi-metric">Założona stawka: 90 zł/h</span>',
+     'id="calc-roi-metric">Założona stawka: 90 zł/h</span>'),
+    ('id="calc-days-result">+30 pełnych dni roboczych dla sztabu</span>',
+     'id="calc-formula-note">Jak liczymy: 15 min na osobę i jednostkę + moduły z etykiet</span>'),
+    ('Czas przeniesiony z żmudnego formatowania PDF na bezpośrednią pracę z piłkarzami.',
+     'Wynik nie odejmuje kosztu Second Coach i nie jest gwarancją oszczędności.'),
+]:
+    rep(a, b)
+# usuń wymyślony podział czasu pracy (procenty bez źródła)
+s, n = re.subn(r'<!-- Progress Ratio Bar -->.*?</div>\n</div>\n(?=<p class="text-\[11px\])',
+               '</div>\n', s, count=1, flags=re.S); assert n == 1, 'ratio bar'
+# założenia zwykłą czcionką zamiast drobnego druku
+rep('<p class="text-[11px] leading-snug text-slate-600">Wyliczenie orientacyjne, oparte na założonych stawkach godzinowych i średnim czasie pracy sztabu. Nie stanowi oferty ani gwarancji wyniku.</p>',
+    '<p class="text-sm leading-relaxed text-slate-700">Założenia: 15 minut odzyskanej pracy biurowej na osobę i jednostkę treningową oraz moduły dokładnie według etykiet (+8 h i +4 h tygodniowo). Miesiąc = 4,33 tygodnia, sezon = 10 miesięcy. Stawki godzinowe są założone (akademia 90 zł/h, liga 150 zł/h, Ekstraklasa 260 zł/h) i możesz je podmienić na własne. Wyliczenie orientacyjne, nie stanowi oferty ani gwarancji wyniku.</p>')
+# przyciski poziomu: aria-pressed
+for tier, pressed in [('academy', 'true'), ('league', 'false'), ('pro', 'false')]:
+    rep('data-tier="%s" onclick="setStaffTier(\'%s\')"' % (tier, tier),
+        'data-tier="%s" aria-pressed="%s" onclick="setStaffTier(\'%s\')"' % (tier, pressed, tier))
+# nowa logika kalkulatora (jedna formuła, moduły = etykiety)
+s, n = re.subn(r'    function setStaffTier\(tier\) \{.*?\n    \}\n\n    function updateStaffCalculator\(\) \{.*?\n    \}\n',
+    '''    function setStaffTier(tier) {
+      currentStaffTier = tier;
+      document.querySelectorAll('.tier-pill').forEach(pill => {
+        const active = pill.getAttribute('data-tier') === tier;
+        pill.setAttribute('aria-pressed', String(active));
+        pill.className = active
+          ? "tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-bold bg-primary text-white transition-all text-center"
+          : "tier-pill py-2 px-2 rounded-md text-xs font-label-sm font-semibold text-slate-600 hover:text-slate-900 transition-all text-center";
+      });
+      updateStaffCalculator();
+    }
+
+    // Jawna formuła: tygodniowo = osoby x jednostki x 0,25 h + moduły (+8 h / +4 h wg etykiet).
+    // Miesiąc = 4,33 tygodnia, sezon = 10 miesięcy. Stawki są założone, wynik nie odejmuje kosztu produktu.
+    function updateStaffCalculator() {
+      const coachesInput = document.getElementById('calc-coaches-slider');
+      const sessionsInput = document.getElementById('calc-sessions-slider');
+      if (!coachesInput || !sessionsInput) return;
+      const coaches = parseInt(coachesInput.value, 10);
+      const sessions = parseInt(sessionsInput.value, 10);
+      const hasVideo = document.getElementById('toggle-video-analysis').checked;
+      const hasReports = document.getElementById('toggle-individual-reports').checked;
+      document.getElementById('calc-coaches-val').textContent = coaches === 1 ? '1 osoba' : `${coaches} osób`;
+      document.getElementById('calc-sessions-val').textContent = `${sessions} ${sessions >= 5 ? 'jednostek' : 'jednostki'}`;
+      const weeklyHours = coaches * sessions * 0.25 + (hasVideo ? 8 : 0) + (hasReports ? 4 : 0);
+      const monthlyHours = Math.round(weeklyHours * 4.33);
+      const seasonHours = monthlyHours * 10;
+      const rate = TIER_HOURLY_RATES[currentStaffTier] || 90;
+      document.getElementById('calc-hours-result').textContent = monthlyHours;
+      document.getElementById('calc-season-hours').textContent = `${seasonHours.toLocaleString('pl-PL')} h w sezonie (10 miesięcy)`;
+      document.getElementById('calc-pln-result').textContent = (monthlyHours * rate).toLocaleString('pl-PL');
+      document.getElementById('calc-roi-metric').textContent = `Założona stawka: ${rate} zł/h`;
+    }
+''', s, count=1, flags=re.S); assert n == 1, 'logika kalkulatora'
+# martwe stałe procentów podziału czasu
+s, n = re.subn(r'\n    const TIER_PITCH_EFFICIENCY = \{.*?\};\n', '\n', s, count=1, flags=re.S); assert n == 1, 'tier efficiency'
+
+# P1-1/P1-2: formularz — plan, wymagane pola, neutralna rola, czas odpowiedzi
+rep('<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-name">Imię i nazwisko</label>',
+    '<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-name">Imię i nazwisko *</label>')
+rep('<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-email">Adres e-mail</label>',
+    '<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-email">Adres e-mail *</label>')
+rep('<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-message">Wiadomość</label>',
+    '<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-message">Wiadomość *</label>')
+rep('''<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-role">Rola w klubie / Kategoria</label>''',
+    '''<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-plan">Interesuje mnie plan</label>
+<select class="w-full px-4 py-2.5 rounded-lg bg-white text-slate-900 font-body-md text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all border border-slate-300" id="coach-plan" name="plan">
+<option value="">Jeszcze nie wiem / chcę porozmawiać</option>
+<option value="individual">Indywidualny Trener</option>
+<option value="first-team">Sztab Szkoleniowy</option>
+<option value="academy">Akademia i Klub</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-xs sm:text-sm font-semibold text-slate-700" for="coach-role">Rola w klubie / Kategoria *</label>''')
+rep('id="coach-role" name="role">', 'id="coach-role" name="role" required>')
+rep('<option value="first-team">Pierwszy Zespół (Seniorzy Pro / Pół-pro)</option>',
+    '<option value="">Wybierz rolę</option>\n<option value="first-team">Pierwszy zespół</option>')
+rep('<span>Dziękujemy! Odezwiemy się, aby umówić konsultację.</span>',
+    '<span>Dziękujemy! Odpowiadamy w ciągu 1 dnia roboczego.</span>')
+rep('Masz pytania lub chcesz porozmawiać o Second Coach? Napisz do nas – odezwiemy się, aby omówić szczegóły i przeprowadzić demonstrację w Twoim sztabie.',
+    'Masz pytania lub chcesz porozmawiać o Second Coach? Napisz do nas. Odpowiadamy w ciągu 1 dnia roboczego i umówimy konsultację w dogodnym terminie.')
+rep('<span>Wyślij wiadomość</span>', '<span>Wyślij wiadomość</span>')
+rep('<!-- Feedback Notification -->',
+    '<p class="text-xs text-slate-500">Pola oznaczone * są wymagane. Odpowiadamy w ciągu 1 dnia roboczego.</p>\n<!-- Feedback Notification -->')
+
+
 import os, shutil
 os.makedirs('dist', exist_ok=True)
 open('dist/index.html', 'w', encoding='utf8').write(s)
