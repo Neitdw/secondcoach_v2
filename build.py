@@ -423,3 +423,14 @@ os.makedirs('dist', exist_ok=True)
 open('dist/index.html', 'w', encoding='utf8').write(s)
 shutil.copytree('public', 'dist', dirs_exist_ok=True)
 print('ok', len(s))
+
+# Karta „Dzień przed meczem” (Player's Code) — trwały link do bio/DM.
+# PDF trzymany w repo jako base64 (public/*.pdf.b64), dekodowany przy buildzie.
+import base64 as _b64
+_b64_path = 'dist/karta-dzien-przed-meczem.pdf.b64'
+if os.path.exists(_b64_path):
+    _pdf = _b64.b64decode(open(_b64_path, encoding='ascii').read())
+    assert _pdf.startswith(b'%PDF'), 'karta PDF: zły nagłówek po dekodowaniu'
+    open('dist/karta-dzien-przed-meczem.pdf', 'wb').write(_pdf)
+    os.remove(_b64_path)
+    print('karta PDF:', len(_pdf), 'bajtów')
