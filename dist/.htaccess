@@ -6,6 +6,11 @@ RewriteRule ^ https://secondcoach.pl%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Karta „Dzień przed meczem”: adres .pdf obsługuje skrypt PHP dekodujący
+# base64, dopóki w dist/ nie ma prawdziwego pliku PDF po lokalnym buildzie.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^karta-dzien-przed-meczem\.pdf$ karta-dzien-przed-meczem.php [L]
+
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
