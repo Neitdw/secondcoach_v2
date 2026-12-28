@@ -1,38 +1,33 @@
-# Second Coach – landing page (secondcoach.pl)
+# Second Coach: strona secondcoach.pl
 
-Sprzedażowy landing page asystenta AI dla trenerów piłkarskich (Player's Code).
-Projekt wizualny: Stitch („Second Coach Design System”), tylko jasne widoki desktop i mobile.
+Statyczna strona sprzedażowa cyfrowego asystenta trenera (Player's Code). HTML, CSS i JavaScript bez zewnętrznych bibliotek.
 
 ## Struktura
-- `src/desktop.html`, `src/mobile.html` – kod wyeksportowany ze Stitch (źródło)
-- `build.py` – przekształca kod ze Stitch w produkcyjny `dist/index.html` (zdjęcia, SEO, GA4, formularz)
-- `tracking.html` – baner cookies + GA4 (Consent Mode v2) + zdarzenia
-- `public/` – `config.js` (GA_ID, FORM_ENDPOINT), `privacy.html`, obrazy
-- `dist/` – gotowa strona do wgrania na hosting (nazwa.pl)
-- `design/` – makiety i DESIGN.md
+- `src/`: strona (`index.html`, `styles.css`, `main.js`), zgody, statystyki i formularz (`pomiar.js`), zdjęcia, fonty, karty ćwiczeń PDF
+- `public/`: `config.js` (GA_ID, Supabase), `contact.php` (kopia zgłoszenia na e-mail), `privacy.html`, `.htaccess`, karta „Dzień przed meczem”
+- `dist/`: gotowa strona, którą serwuje nazwa.pl. Nie edytuj jej ręcznie
+- `build.py`: składa `dist/` z `public/` i `src/`, dopisuje hash do CSS i JS
+- `poprzednia-wersja/`: źródła strony sprzed 28 grudnia 2026
 
 ## Budowanie
 ```
-npm install
-npm run build
-npm run serve   # http://localhost:8080
+python3 build.py
+python3 -m http.server 8080 -d dist
 ```
-
-## Do uzupełnienia przed publikacją
-- `public/config.js`: `GA_ID` (G-XXXXXXXXXX) i `FORM_ENDPOINT`
-- potwierdzić liczby i obietnice z makiet (statystyki, ROI, ceny), dane firmy w `privacy.html`
+Wysłanie formularza lokalnie zapisuje prawdziwe zgłoszenie w Supabase. Do testów użyj atrapy.
 
 ## Workflow zmian
-Każda zmiana to osobny branch (`feature/...`, `fix/...`, `content/...`), zrobiony z aktualnego `main`.
-1. `git checkout main && git pull && git checkout -b feature/nazwa-zmiany`
-2. zmiany + `python3 build.py` (commitujemy też `dist/`)
-3. push brancha i Pull Request do `main`
-4. po akceptacji merge do `main`; serwer (CRON na nazwa.pl) pobiera `main` co godzinę o :15
+1. Osobny branch z aktualnego `main`
+2. Zmiany w `src/` lub `public/`, potem `python3 build.py` (commitujemy też `dist/`)
+3. Pull Request do `main`
+4. Po merge serwer (CRON na nazwa.pl) pobiera `main` co godzinę o :15
 
-## Formularz kontaktowy
-Zgłoszenie zapisuje się w Supabase (`leads`) i jest wysyłane e-mailem przez `public/contact.php`
-(odbiorca ustawiony w stałej `TO_EMAIL` w tym pliku).
+## Formularz i zgody
+Zgłoszenie zapisuje się w Supabase (`leads`) i jest wysyłane e-mailem przez `public/contact.php` (odbiorca w stałej `TO_EMAIL`).
+Google Analytics i Pixel OpenAI ładują się dopiero po zgodzie na cookies.
 
+## Do uzupełnienia
+- dane administratora w `public/privacy.html`
+- przegląd ćwiczeń przez trenera (wymiary pól, czasy, punktacja to przykłady)
 
-## Cache CSS
-`npm run build` dopisuje hash do `style.css?v=...` (`version_css.py`), a `.htaccess` ma dla html/js/css `no-cache`. Dzieki temu po zmianie wygladu przegladarki pobieraja nowy CSS.
+Karty PDF pochodzą z repozytorium `second-coach-landing` (`karty-zrodlo/`).

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Coach: asystent trenera piłki nożnej | Player’s Code</title>
+<meta name="description" content="Cyfrowy asystent trenera piłki nożnej. Pytasz o trening, rywala albo zawodnika i dostajesz propozycję opartą na Twoich materiałach. Działa w przeglądarce.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Second Coach: Twój drugi trener">
+<meta property="og:description" content="Pytasz o trening, rywala albo zawodnika i dostajesz propozycję opartą na Twoich materiałach.">
+<meta property="og:url" content="https://secondcoach.pl/">
+<meta property="og:image" content="https://secondcoach.pl/assets/udostepnianie.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://secondcoach.pl/">
+<meta name="theme-color" content="#f7f8f3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Player's Code","url":"https://secondcoach.pl/","brand":{"@type":"Brand","name":"Second Coach"}}</script>
+<link rel="icon" type="image/svg+xml" href="assets/znak.svg">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="config.js" defer></script>
+<script src="main.js" defer></script>
+<script src="pomiar.js" defer></script>
+</head>
+<body id="gora">
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<svg width="0" height="0" class="sprites" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 54 34"><path fill="currentColor" d="M8 3h22l-5 6H12l-2 3h12l4 5-9 13H0l5-6h10l3-5H5L1 14zm25 0h21l-5 6H36l-9 15h13l-4 6H22l-4-5z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#gora" aria-label="Second Coach, początek strony"><svg aria-hidden="true" class="mark"><use href="#mark"/></svg><span>Second Coach<small>Player’s Code</small></span></a>
+<nav class="desk-nav" aria-label="Nawigacja główna"><a href="#akcja">Jak to działa</a><a href="#tablica">Przykłady</a><a href="#kalkulator">Kalkulator czasu</a><a href="#plany">Plany</a></nav>
+<a data-cta="consultation" class="btn small" href="#kontakt">Porozmawiajmy</a>
+<button id="menu-switch" class="menu-switch" type="button" hidden aria-controls="mobile-nav" aria-expanded="false" aria-label="Otwórz menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div>
+<nav id="mobile-nav" hidden aria-label="Menu mobilne"><a href="#akcja">Jak to działa</a><a href="#tablica">Przykłady</a><a href="#kalkulator">Kalkulator czasu</a><a href="#plany">Plany</a><a data-cta="consultation" href="#kontakt">Kontakt</a></nav>
+<div class="touchline" aria-hidden="true"><i></i><b></b></div>
+</header>
+
+<main id="tresc">
+<section class="hero" aria-labelledby="tytul">
+<div class="hero-copy">
+<h1 id="tytul"><span class="line"><span>Twój</span></span> <span class="line"><em>drugi trener.</em></span></h1>
+<p class="lead">Second Coach to cyfrowy asystent trenera piłki nożnej. Pytasz o&nbsp;trening, rywala albo zawodnika i&nbsp;dostajesz propozycję opartą na Twoich materiałach. Decyzja zawsze należy do Ciebie.</p>
+<div class="hero-actions"><a data-cta="consultation" class="btn" href="#kontakt">Porozmawiaj o&nbsp;swoim zespole</a><a class="text-link" href="#akcja">Zobacz na przykładzie <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<p class="works">Działa w&nbsp;przeglądarce na komputerze, tablecie i&nbsp;telefonie.</p>
+</div>
+<div class="scene" id="scene">
+<div class="scene-frame"><img class="scene-bg" src="assets/trener-tlo.webp" width="1152" height="941" alt="" fetchpriority="high"></div>
+<div class="glass" aria-hidden="true"><svg viewBox="0 0 300 210" id="hero-board"></svg></div>
+<img class="scene-coach" src="assets/trener-postac.webp" width="1152" height="941" alt="Trener z tabletem w dłoni patrzy na boisko, w tle trening zespołu." fetchpriority="high">
+</div>
+</section>
+
+<section id="akcja" class="story" aria-labelledby="story-h"><span class="anchor" id="jak-dziala"></span>
+<div class="stage" id="stage">
+<svg id="story-svg" aria-hidden="true"></svg>
+<div class="stage-shade" aria-hidden="true"></div>
+<div class="story-copy">
+<h2 id="story-h">Od błędu w&nbsp;meczu do&nbsp;planu na&nbsp;trening.</h2>
+<ol class="story-steps">
+<li class="on"><p class="when">Sobota, 63. minuta</p><h3>Stoper wybija piłkę pod presją.</h3><p>Rywal zamyka środek. Za pierwszą linią pressingu jest wolny pomocnik, ale nikt nie pokazuje się do podania. Piłka przepada.</p></li>
+<li><p class="when">Twoje pytanie</p><h3 class="ask">„Jak wyjść spod pressingu, gdy rywal zamyka środek?”</h3><p>Pytasz zwykłym językiem, tak jak asystenta w&nbsp;szatni. Second Coach korzysta z&nbsp;materiałów, które mu przekażesz: planów treningów, założeń i&nbsp;notatek z&nbsp;meczów.</p></li>
+<li><p class="when">Propozycja</p><h3>Gra 4 na 3 w&nbsp;dwóch strefach.</h3><p>Sytuacja z&nbsp;meczu zamienia się w&nbsp;ćwiczenie. Punkt za podanie do partnera za linią pressingu, zagrane przez trzeciego zawodnika.</p></li>
+<li><p class="when">Twoja decyzja</p><h3>Powiększasz pole i&nbsp;zabierasz ćwiczenie na&nbsp;boisko.</h3><p>Znasz swoich zawodników lepiej niż jakiekolwiek narzędzie. Zmieniasz, co chcesz, albo odrzucasz całość.</p><a class="btn lime" href="karty/wyjscie-spod-pressingu.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Pobierz tę kartę (PDF)</a></li>
+</ol>
+</div>
+<nav class="story-nav" aria-label="Etapy przykładu"><button type="button" aria-current="step">Mecz</button><button type="button">Pytanie</button><button type="button">Propozycja</button><button type="button">Decyzja</button></nav>
+</div>
+</section>
+
+<section id="tablica" class="board wrap" aria-labelledby="board-h"><span class="anchor" id="mozliwosci"></span>
+<div class="board-head"><h2 id="board-h">Zapytaj o&nbsp;trening, rywala albo zawodnika.</h2><p>Wybierz temat. Zobacz sytuację z&nbsp;meczu, pytanie do Second Coach i&nbsp;ćwiczenie, które z&nbsp;niej wynika.</p></div>
+<div class="board-grid">
+<div class="topics" role="tablist" aria-label="Tematy" aria-orientation="vertical">
+<button type="button" role="tab" id="tab-0" aria-controls="case" aria-selected="true"><span>Trening</span>Po stracie stoimy i&nbsp;patrzymy.</button>
+<button type="button" role="tab" id="tab-1" aria-controls="case" aria-selected="false" tabindex="-1"><span>Rywal</span>Przesuwają się całym blokiem. Jak ich rozciągnąć?</button>
+<button type="button" role="tab" id="tab-2" aria-controls="case" aria-selected="false" tabindex="-1"><span>Zawodnik</span>Mój pomocnik przyjmuje piłkę prosto pod rywala.</button>
+</div>
+<div class="case" id="case" role="tabpanel" aria-labelledby="tab-0">
+<div class="case-bar"><div class="switch" role="group" aria-label="Wersja akcji"><button type="button" id="v-match" aria-pressed="true">W&nbsp;meczu</button><button type="button" id="v-after" aria-pressed="false">Po treningu</button></div><button type="button" class="replay" id="replay"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg> Powtórz akcję</button></div>
+<p class="result" id="result-line">Trzech najbliższych zawodników stoi. Rywal podaje za ich plecy.</p>
+<svg id="board-svg" viewBox="0 0 600 400" role="img" aria-labelledby="board-title"><title id="board-title">Schemat akcji na boisku</title></svg>
+<div class="case-text"><div><h3 id="case-title">Reakcja po stracie</h3><p id="case-observe">Po stracie najbliżsi zawodnicy zatrzymują się, a&nbsp;rywal od razu podaje do przodu.</p></div><div class="asked"><h3>Pytasz Second Coach</h3><p id="case-ask">„Przygotuj ćwiczenie, które nauczy zespół reagować od razu po stracie piłki”.</p></div><div><h3>Na trening</h3><p id="case-practice">Gra 4 na 4 z&nbsp;dwoma neutralnymi na polu 25&nbsp;×&nbsp;20&nbsp;m. Po stracie zespół ma 5 sekund na odbiór. Udany odbiór to punkt.</p><a class="text-link" id="case-card" href="karty/reakcja-po-stracie.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Pobierz kartę (PDF)</a></div></div>
+</div>
+</div>
+</section>
+
+<section id="kalkulator" class="calc" aria-labelledby="calc-h"><div class="wrap calc-grid">
+<div class="calc-copy"><h2 id="calc-h">Ile meczów odzyskasz w&nbsp;miesiąc?</h2><p>Policz, ile czasu zostaje dla zespołu, gdy przygotowanie treningu trwa krócej. To Twoje założenia, a&nbsp;nie nasza obietnica.</p>
+<div class="sliders" id="sliders"><label for="sessions">Treningi w&nbsp;tygodniu <output id="sessions-output" for="sessions">3</output></label><input id="sessions" type="range" min="1" max="7" value="3">
+<label for="mins">Krócej przy każdym o&nbsp;<output id="mins-output" for="mins">20 min</output></label><input id="mins" type="range" min="5" max="60" value="20" step="5"></div></div>
+<div class="calc-result"><p class="big" id="calc-live" aria-live="polite"><strong id="result">4 godz.</strong> <span id="matches">To tyle, co 2,7 meczu po 90 minut.</span></p><div class="minis" id="minis" aria-hidden="true"></div><p class="formula" id="formula">3 treningi × 20 min × 4 tygodnie = 240 min</p></div>
+</div></section>
+
+<section id="plany" class="plans wrap" aria-labelledby="plans-h"><span class="anchor" id="cennik"></span>
+<div class="plans-head"><h2 id="plans-h">Dla trenera, sztabu i&nbsp;akademii.</h2><p>Każdy plan wyceniamy indywidualnie, zależnie od wielkości sztabu i&nbsp;zakresu wdrożenia.</p></div>
+<ul class="plan-list">
+<li><div><h3>Indywidualny Trener</h3><p>Dla trenera lub asystenta, który chce szybciej układać treningi i&nbsp;budować własny warsztat.</p></div><ul><li>Dostęp dla 1 trenera</li><li>Konspekty bez limitu liczby*</li><li>Prywatna baza ćwiczeń i&nbsp;modeli gry</li><li>Eksport do PDF</li></ul><a class="btn ghost" data-cta="consultation" data-plan="individual" href="#kontakt">Zapytaj o ten plan</a></li>
+<li><div><h3>Sztab Szkoleniowy</h3><p>Dla sztabu pierwszego zespołu: trener główny, asystenci, analityk i&nbsp;trener przygotowania motorycznego.</p></div><ul><li>Dostęp dla 6 osób w&nbsp;sztabie</li><li>Analiza rywala i&nbsp;stałych fragmentów</li><li>Warianty kadrowe i&nbsp;obciążenia</li><li>Wspólna baza modelu gry i&nbsp;notatek</li></ul><a class="btn ghost" data-cta="consultation" data-plan="first-team" href="#kontakt">Poproś o demo dla sztabu</a></li>
+<li><div><h3>Akademia i Klub</h3><p>Dla dyrektorów i&nbsp;koordynatorów, którzy chcą wspólnej metodologii od skrzata po seniora.</p></div><ul><li>Trenerzy i&nbsp;roczniki bez limitu liczby*</li><li>Panel dyrektora szkolenia</li><li>Raporty rozwoju zawodników</li><li>Wspólna metodologia dla roczników</li></ul><a class="btn ghost" data-cta="consultation" data-plan="academy" href="#kontakt">Porozmawiaj o klubie</a></li>
+</ul>
+<p class="fine">Analiza rywala jest w&nbsp;planie Sztab Szkoleniowy, a&nbsp;raporty rozwoju w&nbsp;planie Akademia i&nbsp;Klub. *Bez limitu liczby w&nbsp;ramach zasad fair use ustalonych w&nbsp;umowie.</p>
+</section>
+
+<section id="faq" class="faq wrap" aria-labelledby="faq-h"><h2 id="faq-h">Zanim napiszesz</h2><div><details><summary>Ile kosztuje Second Coach?</summary><p>Cenę ustalamy indywidualnie, zależnie od planu, wielkości sztabu i&nbsp;zakresu wdrożenia. Wyślij formularz z&nbsp;wybranym planem, a&nbsp;przygotujemy wycenę.</p></details><details><summary>Na jakich materiałach pracuje?</summary><p>Na materiałach Twojego sztabu: treningach, raportach o&nbsp;rywalach, testach, danych GPS i&nbsp;klipach. Formaty plików potwierdzamy przy wdrożeniu.</p></details><details><summary>Jak wygląda wdrożenie?</summary><p>Zaczynamy od konsultacji i&nbsp;jednego przypadku na Twoich materiałach. Potem ustalamy zakres, wgrywamy bazę wiedzy sztabu i&nbsp;szkolimy użytkowników.</p></details><details><summary>Co z&nbsp;danymi klubu i&nbsp;zawodników?</summary><p>Zakres dostępu ustalamy przy wdrożeniu, a&nbsp;zasady przetwarzania danych, w&nbsp;tym danych zawodników, w&nbsp;umowie przed startem współpracy.</p></details><details><summary>Czy mogę zrezygnować i&nbsp;zabrać swoje dane?</summary><p>Warunki wypowiedzenia i&nbsp;eksportu materiałów ustalamy w&nbsp;umowie przed startem.</p></details><details><summary>Czy Second Coach zastępuje trenera?</summary><p>Nie. Dostajesz propozycję ułożoną z&nbsp;Twoich materiałów. Może wymagać poprawek, zwłaszcza przy niepełnych danych, dlatego decyzja zawsze należy do Ciebie.</p></details></div></section>
+
+<section id="kontakt" class="contact" aria-labelledby="contact-h">
+<div class="goal" id="goal"><canvas id="net" aria-hidden="true"></canvas>
+<div class="goal-in"><div class="contact-copy"><h2 id="contact-h">Teraz Twój&nbsp;ruch.</h2><p>Napisz, nad czym pracujesz z&nbsp;zespołem. Porozmawiamy o&nbsp;tym, jak możesz korzystać z&nbsp;Second Coach na co dzień.</p><p class="plain">Wolisz napisać od siebie? <a href="mailto:kontakt@secondcoach.pl">kontakt@secondcoach.pl</a> albo <a href="https://www.instagram.com/players_code/" target="_blank" rel="noopener">@players_code na Instagramie</a></p></div>
+<form class="composer" id="second-coach-lead-form" novalidate>
+<input class="hidden" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="page_url">
+<div class="fields"><div><label for="coach-name">Imię i&nbsp;nazwisko</label><input id="coach-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+<div><label for="coach-email">E-mail</label><input id="coach-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+<div><label for="coach-role">Twoja rola</label><select id="coach-role" name="role" required><option value="">Wybierz rolę</option><option value="first-team">Pierwszy zespół</option><option value="academy">Akademia, koordynator</option><option value="individual">Trener indywidualny</option><option value="director">Dyrektor sportowy, dział analiz</option></select></div>
+<div><label for="coach-plan">Plan</label><select id="coach-plan" name="plan"><option value="">Jeszcze nie wiem</option><option value="individual">Indywidualny Trener</option><option value="first-team">Sztab Szkoleniowy</option><option value="academy">Akademia i Klub</option></select></div></div>
+<fieldset><legend>Co jest teraz najważniejsze?</legend><div class="chips"><label><input type="radio" name="temat" value="szybsze planowanie treningów" checked><span>Planowanie treningów</span></label><label><input type="radio" name="temat" value="analiza rywala"><span>Analiza rywala</span></label><label><input type="radio" name="temat" value="rozwój zawodników"><span>Rozwój zawodników</span></label></div></fieldset>
+<label class="msg-label" for="msg">Wiadomość</label><textarea id="msg" name="message" rows="3" maxlength="4000" required>Najważniejsze jest dla mnie teraz szybsze planowanie treningów. Chcę zobaczyć, jak działa Second Coach.</textarea>
+<label class="consent"><input type="checkbox" name="consent" id="coach-consent" required><span>Zgadzam się na kontakt w&nbsp;sprawie Second Coach. Administratorem danych jest Player’s Code. Szczegóły w&nbsp;<a href="privacy.html" target="_blank" rel="noopener">polityce prywatności</a>.</span></label>
+<button class="btn lime" type="submit">Wyślij wiadomość <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+<p class="status bad hidden" id="form-error" role="alert"></p><p class="status ok hidden" id="form-feedback" role="status">Dziękujemy! Odpowiadamy w&nbsp;ciągu 1&nbsp;dnia roboczego.</p>
+</form></div></div>
+</section>
+</main>
+<footer class="wrap footer"><a class="brand" href="#gora" aria-label="Second Coach, wróć na początek"><svg aria-hidden="true" class="mark"><use href="#mark"/></svg><span>Second Coach<small>Player’s Code</small></span></a><p>Zdjęcie ma charakter ilustracyjny. Sytuacje i&nbsp;ćwiczenia na stronie to przykłady do dostosowania do wieku i&nbsp;poziomu zespołu.</p><div class="legal"><a href="privacy.html">Polityka prywatności</a><button id="cookie-settings" type="button">Ustawienia cookies</button></div></footer>
+<div id="cookie-banner" class="cookies hidden" role="region" aria-label="Zgoda na cookies"><p>Używamy cookies analitycznych (Google Analytics i&nbsp;Pixel pomiarowy OpenAI), aby sprawdzać skuteczność strony i&nbsp;reklam. Zgadzasz się? <a href="privacy.html">Polityka prywatności</a></p><div><button id="cookie-reject" class="btn ghost" type="button">Odrzucam</button><button id="cookie-accept" class="btn ghost" type="button">Akceptuję</button></div></div>
+</body>
+</html>
